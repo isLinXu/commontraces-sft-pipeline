@@ -78,7 +78,10 @@ def render_card(data_dir, card_path):
 def remote_file(api, repo, filename, retries=3):
     for i in range(1, retries + 1):
         try:
-            return api.download_file(repo_id=repo, filename=filename, repo_type="dataset")
+            p = api.hf_hub_download(repo_id=repo, filename=filename,
+                                    repo_type="dataset", force_download=True)
+            with open(p, "rb") as f:
+                return f.read()
         except Exception:
             if i == retries:
                 return None
