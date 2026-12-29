@@ -9,6 +9,7 @@ on:
       - 'sft-parquet/config.json'
       - 'hf-dataset/**'
       - 'scripts/**'
+      - 'docs/**'
   schedule:
     # UTC 03:00 = 北京时间 11:00，兜底检查并补发（本地 09:00 同步后通常已由 push 触发）
     - cron: '0 3 * * *'
@@ -44,6 +45,13 @@ jobs:
       - name: Verify Parquet integrity
         working-directory: sft-parquet
         run: python -m src.verify
+
+      - name: Verify GitHub Pages artifacts
+        run: |
+          test -s docs/index.html
+          test -s docs/data/funnel.json
+          test -s docs/data/quality_rules.json
+          test "$(ls docs/dashboards/*.html | wc -l)" -ge 5
 
       - name: Publish dataset & card to Hugging Face
         env:

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>commontraces 数据质量分析漏斗</title>
+<style>
+:root{--bg:#0d1117;--panel:#161b22;--panel2:#1c2330;--line:#30363d;--txt:#e6edf3;--mut:#8b949e;--a:#58a6ff;--g:#3fb950;--o:#d29922;--r:#f85149;--c:#39c5cf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:26px}
+h1{margin:0 0 8px;font-size:28px;letter-spacing:.3px}
+h2{font-size:19px;margin:38px 0 14px;padding-left:10px;border-left:3px solid var(--a)}
+.sub{color:var(--mut);font-size:13px}
+a{color:var(--a);text-decoration:none} a:hover{text-decoration:underline}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.kpi .k{color:var(--mut);font-size:12px}
+.kpi .v{font-size:26px;font-weight:650;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .d{color:var(--mut);font-size:12px;margin-top:4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+.frow{margin:9px 0}
+.ftrack{height:26px;background:var(--panel2);border-radius:5px;overflow:hidden}
+.fbar{height:100%;background:linear-gradient(90deg,#1f6feb,#39c5cf);border-radius:5px}
+.fmeta{display:flex;gap:14px;align-items:baseline;margin-top:3px;font-size:12px}
+.fname{min-width:210px;font-weight:600}
+.fnum{min-width:150px;font-variant-numeric:tabular-nums;color:var(--g)}
+.fdrop{color:var(--r);font-variant-numeric:tabular-nums}
+.muted{color:var(--mut)}
+.opt{font-size:11px;color:var(--o);border:1px solid var(--o);border-radius:4px;padding:0 4px;margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:600;font-size:12px;background:var(--panel2)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td.drop{color:var(--r)}
+code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--c)}
+.pill{font-size:11px;padding:1px 7px;border-radius:10px}
+.pill.on{background:rgba(63,185,80,.15);color:var(--g)}
+.pill.off{background:rgba(210,153,34,.15);color:var(--o)}
+.wrow{display:flex;align-items:center;gap:12px;margin:8px 0;font-size:12px}
+.wlab{width:180px;flex:none;text-align:right}
+.wtrack{flex:1;height:18px;background:var(--panel2);border-radius:4px;overflow:hidden}
+.wbar{height:100%;background:linear-gradient(90deg,#f85149,#d29922);border-radius:4px}
+.wnum{width:150px;flex:none;font-variant-numeric:tabular-nums;color:var(--r)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--txt)}
+.card:hover{border-color:var(--a);text-decoration:none}
+.ctitle{font-weight:650;font-size:15px;margin-bottom:6px}
+.cdesc{color:var(--mut);font-size:12px;min-height:38px}
+.clink{color:var(--a);font-size:12px;margin-top:10px}
+.badge{font-size:10px;background:rgba(88,166,255,.16);color:var(--a);border-radius:4px;padding:2px 6px;vertical-align:middle}
+.note{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--txt)}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>commontraces 数据质量分析漏斗</h1>
+  <div class="sub">源数据：<a href="https://commontraces.org/download-data">commontraces.org</a>（CC0-1.0） ·
+    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-29 01:51 UTC · 页面生成：2026-12-29 13:36 UTC</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="k">原始轨迹</div><div class="v">13,908</div><div class="d">索引全量本地轨迹</div></div>
+  <div class="kpi"><div class="k">漏斗通过</div><div class="v" style="color:var(--g)">1,838</div><div class="d">通过率 13.22%</div></div>
+  <div class="kpi"><div class="k">最大单一损耗</div><div class="v" style="color:var(--r)">−6,531</div><div class="d">去无明确结论 · 占原始 47.0%</div></div>
+  <div class="kpi"><div class="k">保留估算 token</div><div class="v">31,440,354</div><div class="d">chars/4 口径</div></div>
+</div>
+
+<h2>1. 逐级漏斗</h2>
+<div class="panel">
+  <div class="sub" style="margin-bottom:10px">按 <code>quality_rules.py</code> 的固定顺序依次执行；条形宽度 = 相对原始集的保留比例。</div>
+  
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:100.00%"></div></div>
+          <div class="fmeta">
+            <span class="fname">原始集</span>
+            <span class="fnum">13,908 <small>(100.0%)</small></span>
+            <span class="fdrop">—</span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:95.57%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去节选片段</span>
+            <span class="fnum">13,292 <small>(95.6%)</small></span>
+            <span class="fdrop">−616 <span class='muted'>(4.4% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:78.13%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去批量模板</span>
+            <span class="fnum">10,866 <small>(78.1%)</small></span>
+            <span class="fdrop">−2,426 <span class='muted'>(18.2% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:66.88%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去合成/未知模型</span>
+            <span class="fnum">9,302 <small>(66.9%)</small></span>
+            <span class="fdrop">−1,564 <span class='muted'>(14.4% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:19.92%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去无明确结论</span>
+            <span class="fnum">2,771 <small>(19.9%)</small></span>
+            <span class="fdrop">−6,531 <span class='muted'>(70.2% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:18.06%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去零工具调用</span>
+            <span class="fnum">2,512 <small>(18.1%)</small></span>
+            <span class="fdrop">−259 <span class='muted'>(9.3% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:14.31%"></div></div>
+          <div class="fmeta">
+            <span class="fname">限长</span>
+            <span class="fnum">1,990 <small>(14.3%)</small></span>
+            <span class="fdrop">−522 <span class='muted'>(20.8% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:13.22%"></div></div>
+          <div class="fmeta">
+            <span class="fname">去 L1 超短残片</span>
+            <span class="fnum">1,838 <small>(13.2%)</small></span>
+            <span class="fdrop">−152 <span class='muted'>(7.6% 当级)</span></span>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="ftrack"><div class="fbar" style="width:13.22%"></div></div>
+          <div class="fmeta">
+            <span class="fname">正文可解析</span>
+            <span class="fnum">1,838 <small>(13.2%)</small></span>
+            <span class="fdrop">—</span>
+          </div>
+        </div>
+</div>
+
+<h2>2. 规则与逐级损耗明细</h2>
+<div class="panel" style="overflow-x:auto">
+<table>
+<thead><tr><th class="num">#</th><th>规则</th><th>类别</th><th>默认</th><th>参数</th><th class="num">本级剔除</th><th class="num">累计保留</th><th class="num">总保留率</th></tr></thead>
+<tbody><tr><td class='num'>1</td><td><b>去节选片段</b> <code>excerpt</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−616</td><td class='num'>13,292</td><td class='num'>95.6%</td></tr><tr><td class='num'>2</td><td><b>去批量模板</b> <code>batch</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−2,426</td><td class='num'>10,866</td><td class='num'>78.1%</td></tr><tr><td class='num'>3</td><td><b>去合成/未知模型</b> <code>synthetic</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−1,564</td><td class='num'>9,302</td><td class='num'>66.9%</td></tr><tr><td class='num'>4</td><td><b>去无明确结论</b> <code>unsure</code></td><td>标注</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−6,531</td><td class='num'>2,771</td><td class='num'>19.9%</td></tr><tr><td class='num'>5</td><td><b>去失败样本</b> <code>failed</code></td><td>标注</td><td><span class='pill off'>默认关</span></td><td>—</td><td class='num drop'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='num'>6</td><td><b>去零工具调用</b> <code>zero_tc</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−259</td><td class='num'>2,512</td><td class='num'>18.1%</td></tr><tr><td class='num'>7</td><td><b>限长</b> <code>too_long</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>≤ 64,000 tok</td><td class='num drop'>−522</td><td class='num'>1,990</td><td class='num'>14.3%</td></tr><tr><td class='num'>8</td><td><b>去 L1 超短残片</b> <code>short</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>steps ≤ 10</td><td class='num drop'>−152</td><td class='num'>1,838</td><td class='num'>13.2%</td></tr></tbody>
+</table>
+</div>
+
+<h2>3. 损耗来源排序</h2>
+<div class="panel">
+  <div class="sub" style="margin-bottom:10px">按单级剔除条数降序；「去无明确结论」与「去批量模板」合计贡献主要损耗。</div>
+  
+        <div class="wrow">
+          <div class="wlab">去无明确结论</div>
+          <div class="wtrack"><div class="wbar" style="width:100.00%"></div></div>
+          <div class="wnum">−6,531 <small>(47.0%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">去批量模板</div>
+          <div class="wtrack"><div class="wbar" style="width:37.15%"></div></div>
+          <div class="wnum">−2,426 <small>(17.4%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">去合成/未知模型</div>
+          <div class="wtrack"><div class="wbar" style="width:23.95%"></div></div>
+          <div class="wnum">−1,564 <small>(11.2%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">去节选片段</div>
+          <div class="wtrack"><div class="wbar" style="width:9.43%"></div></div>
+          <div class="wnum">−616 <small>(4.4%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">限长</div>
+          <div class="wtrack"><div class="wbar" style="width:7.99%"></div></div>
+          <div class="wnum">−522 <small>(3.8%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">去零工具调用</div>
+          <div class="wtrack"><div class="wbar" style="width:3.97%"></div></div>
+          <div class="wnum">−259 <small>(1.9%)</small></div>
+        </div>
+        <div class="wrow">
+          <div class="wlab">去 L1 超短残片</div>
+          <div class="wtrack"><div class="wbar" style="width:2.33%"></div></div>
+          <div class="wnum">−152 <small>(1.1%)</small></div>
+        </div>
+</div>
+
+<div class="note" style="margin-top:14px">
+  <b>口径一致性</b>：本页数字直接来自 <code>clean_subset/manifest.json</code>，与
+  <a href="https://huggingface.co/datasets/gatilin/commontraces-sft-parquet">Hugging Face Parquet 数据集</a>、
+  <code>deep_dashboard.html</code> 交互漏斗、<code>relation_dashboard.html</code> 桑基流转共同复用
+  <code>quality_rules.py</code> 的单一事实来源。默认 7 条规则开启，<code>failed</code> 默认关闭（失败轨迹保留用于诊断）。
+  通过后分布：L2 624 / L3 640 / L4 452 / L5 122；结果构成：failed 25 / partly 386 / worked 1,427。
+</div>
+
+<h2>4. 交互式可视化仪表盘</h2>
+<div class="cards">
+        <a class="card" href="dashboards/deep_dashboard.html">
+          <div class="ctitle">深度仪表盘 · 质量漏斗主视图 <span class='badge'>★ 漏斗交互入口</span></div>
+          <div class="cdesc">15 档细桶、可开关 8 条清洗规则、漏斗/瀑布切换、全局联动筛选与样本浏览器</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a>
+        <a class="card" href="dashboards/relation_dashboard.html">
+          <div class="ctitle">关系与工作流 </div>
+          <div class="cdesc">框架 → 难度 → 结果 → 漏斗桑基流转、9×9 工具转移矩阵、2/3-gram motif、模型画像</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a>
+        <a class="card" href="dashboards/health_dashboard.html">
+          <div class="ctitle">健康度与失效诊断 </div>
+          <div class="cdesc">错误归因、恢复能力、上下文膨胀曲线、效率前沿散点、诊断案例时间线</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a>
+        <a class="card" href="dashboards/difficulty_dashboard.html">
+          <div class="ctitle">难度分层概览 </div>
+          <div class="cdesc">L1–L5 难度分层、复合难度分 D、主题与工具类别分布</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a>
+        <a class="card" href="dashboards/commontraces_分析报告.html">
+          <div class="ctitle">全量语料分析报告 </div>
+          <div class="cdesc">早期 2,968 条语料的归纳总结与基础统计（历史快照）</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a></div>
+
+<footer>
+  由 GitHub Actions 随每日增量同步自动更新 ·
+  代码与流水线：<a href="https://github.com/isLinXu/commontraces-sft-pipeline">isLinXu/commontraces-sft-pipeline</a> ·
+  结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a>
+</footer>
+</div>
+</body>
+</html>

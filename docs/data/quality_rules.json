@@ -1,0 +1,54 @@
+{
+  "rules": [
+    {
+      "key": "excerpt",
+      "name": "去节选片段",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "batch",
+      "name": "去批量模板",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "synthetic",
+      "name": "去合成/未知模型",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "unsure",
+      "name": "去无明确结论",
+      "category": "标注",
+      "enabled": true
+    },
+    {
+      "key": "failed",
+      "name": "去失败样本",
+      "category": "标注",
+      "enabled": false
+    },
+    {
+      "key": "zero_tc",
+      "name": "去零工具调用",
+      "category": "结构",
+      "enabled": true
+    },
+    {
+      "key": "too_long",
+      "name": "限长",
+      "category": "结构",
+      "enabled": true,
+      "param": 64000
+    },
+    {
+      "key": "short",
+      "name": "去 L1 超短残片",
+      "category": "结构",
+      "enabled": true
+    }
+  ],
+  "single_source": "pipeline/quality_rules.py"
+}

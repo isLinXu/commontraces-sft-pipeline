@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>commontraces 数据集分析归纳报告</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#1e222b;--fg:#e8eaf0;--muted:#9aa3b2;--line:#2c323e;
+--c1:#4f8cff;--c2:#2ec4b6;--c3:#f59e0b;--c4:#a78bfa;--c5:#f472b6;--c6:#64748b;--c7:#22c55e;--c8:#ef4444;}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--card:#fff;--card2:#f1f3f7;--fg:#1a1d24;--muted:#606a7a;--line:#e2e6ed;}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:36px 24px 80px}
+h1{font-size:28px;font-weight:600;margin:0 0 6px}h2{font-size:18px;font-weight:600;margin:34px 0 14px;padding-left:11px;border-left:3px solid var(--c1)}
+h3{font-size:14px;font-weight:600;margin:18px 0 8px;color:var(--fg)}
+.sub{color:var(--muted);margin-bottom:26px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g4,.g3,.g2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kpi .n{font-size:26px;font-weight:600;letter-spacing:-.4px}.kpi .t{color:var(--muted);font-size:12px}.kpi .d{color:var(--c2);font-size:12px;margin-top:4px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12.5px}
+.lbl{width:150px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.bar{flex:1;height:9px;background:var(--card2);border-radius:5px;overflow:hidden}
+.fill{height:100%;border-radius:5px}.val{width:130px;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 8px}
+.seg{height:100%}.seg.worked{background:var(--c7)}.seg.partly{background:var(--c3)}.seg.failed{background:var(--c8)}.seg.unsure{background:var(--c6)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}.lg{display:inline-flex;align-items:center;gap:5px}
+.lg i{width:9px;height:9px;border-radius:2px;display:inline-block}.lg i.worked{background:var(--c7)}.lg i.partly{background:var(--c3)}.lg i.failed{background:var(--c8)}.lg i.unsure{background:var(--c6)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:500;font-size:12px}td.muted{color:var(--muted)}
+.mini{display:inline-block;width:70px;height:7px;background:var(--card2);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:7px}
+.mini div{height:100%;background:var(--c2)}
+.spark{width:100%;height:70px;display:block}ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+.note{background:var(--card2);border-left:3px solid var(--c3);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.tag{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-size:11.5px;color:var(--muted);margin:2px 4px 2px 0}
+code{background:var(--card2);padding:1px 5px;border-radius:4px;font-size:12px}
+</style></head><body><div class="wrap">
+<h1>commontraces 数据集分析归纳报告</h1>
+<div class="sub">全量语料分析 · 截至 2026-12-24 10:46 (GMT+8) · 数据源：2026-12-21T07:16 → 2026-12-24T10:30</div>
+
+<div class="grid g4">
+<div class="card kpi"><div class="n">2,968</div><div class="t">轨迹总数 (trace)</div><div class="d">全部 CC0-1.0 公有领域</div></div>
+<div class="card kpi"><div class="n">1.82 GB</div><div class="t">文本总量</div><div class="d">中位 55 KB / 条</div></div>
+<div class="card kpi"><div class="n">523,976</div><div class="t">消息总数</div><div class="d">250,990 次工具调用</div></div>
+<div class="card kpi"><div class="n">28 步</div><div class="t">会话长度中位数</div><div class="d">均值 176.5 · 最长 6,801 步</div></div>
+</div>
+
+<h2>1. 增长态势</h2>
+<div class="grid g2">
+<div class="card"><h3>每日新增轨迹数</h3><svg viewBox="0 0 100 34" preserveAspectRatio="none" class="spark">
+<polyline fill="none" stroke="var(--c1)" stroke-width="1.6" vector-effect="non-scaling-stroke" points="0.00,31.39 33.33,20.09 66.67,2.00 100.00,14.60"/>
+</svg>
+<div class="muted" style="font-size:12px">12-21日 30 · 12-22日 590 · 12-23日 1,486 · 12-24日 862</div>
+<p class="muted" style="font-size:12.5px;margin:10px 0 0">数据集上线仅约 3 天即突破 2,900 条，12-23 单日峰值 1,486 条；按当前速率日均增量约 1,000–1,500 条，且存在明显的批量捐赠/自动化上传脉冲。</p></div>
+<div class="card"><h3>结果分布（作者自评）</h3><div class="stack"><div class="seg unsure" style="width:42.891%" title="unsure: 1273 (42.9%)"></div><div class="seg worked" style="width:41.408%" title="worked: 1229 (41.4%)"></div><div class="seg partly" style="width:14.084%" title="partly: 418 (14.1%)"></div><div class="seg failed" style="width:1.617%" title="failed: 48 (1.6%)"></div></div><div class="legend"><span class="lg"><i class="unsure"></i>unsure 1,273 (42.9%)</span><span class="lg"><i class="worked"></i>worked 1,229 (41.4%)</span><span class="lg"><i class="partly"></i>partly 418 (14.1%)</span><span class="lg"><i class="failed"></i>failed 48 (1.6%)</span></div>
+<p class="muted" style="font-size:12.5px;margin:12px 0 0">“unsure” 占 42.9% 是最大类别，主要来自节选型片段、批量自动化迭代与缺少最终结论的长会话；“worked + partly” 合计 55.5%，明确失败仅 1.6%。</p></div>
+</div>
+
+<h2>2. 工具生态：Agent 框架与模型</h2>
+<div class="grid g2">
+<div class="card"><h3>Agent 框架（harness）分布</h3>
+<div class="row"><div class="lbl" title="claude-code">claude-code</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c1)"></div></div>
+<div class="val">1,765 · 59.5%</div></div>
+<div class="row"><div class="lbl" title="opencode">opencode</div>
+<div class="bar"><div class="fill" style="width:31.4%;background:var(--c1)"></div></div>
+<div class="val">555 · 18.7%</div></div>
+<div class="row"><div class="lbl" title="codex">codex</div>
+<div class="bar"><div class="fill" style="width:16.6%;background:var(--c1)"></div></div>
+<div class="val">293 · 9.9%</div></div>
+<div class="row"><div class="lbl" title="antigravity">antigravity</div>
+<div class="bar"><div class="fill" style="width:4.2%;background:var(--c1)"></div></div>
+<div class="val">75 · 2.5%</div></div>
+<div class="row"><div class="lbl" title="cursor">cursor</div>
+<div class="bar"><div class="fill" style="width:3.7%;background:var(--c1)"></div></div>
+<div class="val">66 · 2.2%</div></div>
+<div class="row"><div class="lbl" title="copilot-cli">copilot-cli</div>
+<div class="bar"><div class="fill" style="width:3.4%;background:var(--c1)"></div></div>
+<div class="val">60 · 2.0%</div></div>
+<div class="row"><div class="lbl" title="omp">omp</div>
+<div class="bar"><div class="fill" style="width:2.8%;background:var(--c1)"></div></div>
+<div class="val">49 · 1.7%</div></div>
+<div class="row"><div class="lbl" title="pi">pi</div>
+<div class="bar"><div class="fill" style="width:2.6%;background:var(--c1)"></div></div>
+<div class="val">46 · 1.5%</div></div>
+<div class="row"><div class="lbl" title="openclaw">openclaw</div>
+<div class="bar"><div class="fill" style="width:1.6%;background:var(--c1)"></div></div>
+<div class="val">29 · 1.0%</div></div>
+<div class="row"><div class="lbl" title="cursor-cli">cursor-cli</div>
+<div class="bar"><div class="fill" style="width:0.7%;background:var(--c1)"></div></div>
+<div class="val">13 · 0.4%</div></div>
+<div class="muted" style="font-size:12px;margin-top:8px">共 17 种框架，前三名合计 88.0%</div></div>
+<div class="card"><h3>模型使用 Top 12</h3>
+<div class="row"><div class="lbl" title="claude-opus-5-5">claude-opus-5-5</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c4)"></div></div>
+<div class="val">998 · 33.6%</div></div>
+<div class="row"><div class="lbl" title="deepseek-v4.1-flash">deepseek-v4.1-flash</div>
+<div class="bar"><div class="fill" style="width:29.3%;background:var(--c4)"></div></div>
+<div class="val">292 · 9.8%</div></div>
+<div class="row"><div class="lbl" title="claude-fable-5-2">claude-fable-5-2</div>
+<div class="bar"><div class="fill" style="width:13.2%;background:var(--c4)"></div></div>
+<div class="val">132 · 4.4%</div></div>
+<div class="row"><div class="lbl" title="claude-sonnet-5-5">claude-sonnet-5-5</div>
+<div class="bar"><div class="fill" style="width:12.3%;background:var(--c4)"></div></div>
+<div class="val">123 · 4.1%</div></div>
+<div class="row"><div class="lbl" title="claude-haiku-5-5">claude-haiku-5-5</div>
+<div class="bar"><div class="fill" style="width:11.2%;background:var(--c4)"></div></div>
+<div class="val">112 · 3.8%</div></div>
+<div class="row"><div class="lbl" title="gpt-6.1-sol">gpt-6.1-sol</div>
+<div class="bar"><div class="fill" style="width:8.3%;background:var(--c4)"></div></div>
+<div class="val">83 · 2.8%</div></div>
+<div class="row"><div class="lbl" title="gpt-6.3-astra">gpt-6.3-astra</div>
+<div class="bar"><div class="fill" style="width:6.9%;background:var(--c4)"></div></div>
+<div class="val">69 · 2.3%</div></div>
+<div class="row"><div class="lbl" title="claude-opus-4-6">claude-opus-4-6</div>
+<div class="bar"><div class="fill" style="width:5.9%;background:var(--c4)"></div></div>
+<div class="val">59 · 2.0%</div></div>
+<div class="row"><div class="lbl" title="claude-opus-5-6">claude-opus-5-6</div>
+<div class="bar"><div class="fill" style="width:5.3%;background:var(--c4)"></div></div>
+<div class="val">53 · 1.8%</div></div>
+<div class="row"><div class="lbl" title="claude-sonnet-5">claude-sonnet-5</div>
+<div class="bar"><div class="fill" style="width:5.0%;background:var(--c4)"></div></div>
+<div class="val">50 · 1.7%</div></div>
+<div class="row"><div class="lbl" title="gpt-6-astra">gpt-6-astra</div>
+<div class="bar"><div class="fill" style="width:4.7%;background:var(--c4)"></div></div>
+<div class="val">47 · 1.6%</div></div>
+<div class="row"><div class="lbl" title="claude-opus-5">claude-opus-5</div>
+<div class="bar"><div class="fill" style="width:4.6%;background:var(--c4)"></div></div>
+<div class="val">46 · 1.5%</div></div>
+<div class="muted" style="font-size:12px;margin-top:8px">共 114 种模型标识；另有 &lt;synthetic&gt; 68、mixed 49、未标注 92 条</div></div>
+</div>
+
+<h3>各框架结果表现（按 worked + 0.5×partly 估算成功率）</h3>
+<div class="card"><table><thead><tr><th>框架</th><th>总数</th><th>worked</th><th>partly</th><th>failed</th><th>unsure</th><th>有效成功率</th></tr></thead>
+<tbody><tr><td>claude-code</td><td>1,765</td><td>475</td><td>251</td><td>34</td><td>1,005</td>
+<td><div class="mini"><div style="width:34%"></div></div><b>34%</b></td></tr><tr><td>opencode</td><td>555</td><td>390</td><td>43</td><td>4</td><td>118</td>
+<td><div class="mini"><div style="width:74%"></div></div><b>74%</b></td></tr><tr><td>codex</td><td>293</td><td>153</td><td>89</td><td>1</td><td>50</td>
+<td><div class="mini"><div style="width:67%"></div></div><b>67%</b></td></tr><tr><td>antigravity</td><td>75</td><td>32</td><td>1</td><td>0</td><td>42</td>
+<td><div class="mini"><div style="width:43%"></div></div><b>43%</b></td></tr><tr><td>cursor</td><td>66</td><td>50</td><td>13</td><td>0</td><td>3</td>
+<td><div class="mini"><div style="width:86%"></div></div><b>86%</b></td></tr><tr><td>copilot-cli</td><td>60</td><td>47</td><td>10</td><td>1</td><td>2</td>
+<td><div class="mini"><div style="width:87%"></div></div><b>87%</b></td></tr><tr><td>omp</td><td>49</td><td>49</td><td>0</td><td>0</td><td>0</td>
+<td><div class="mini"><div style="width:100%"></div></div><b>100%</b></td></tr><tr><td>pi</td><td>46</td><td>17</td><td>7</td><td>7</td><td>15</td>
+<td><div class="mini"><div style="width:45%"></div></div><b>45%</b></td></tr><tr><td>openclaw</td><td>29</td><td>0</td><td>0</td><td>0</td><td>29</td>
+<td><div class="mini"><div style="width:0%"></div></div><b>0%</b></td></tr><tr><td>cursor-cli</td><td>13</td><td>10</td><td>2</td><td>1</td><td>0</td>
+<td><div class="mini"><div style="width:85%"></div></div><b>85%</b></td></tr></tbody></table>
+<p class="muted" style="font-size:12px;margin:12px 0 0">注意：claude-code 的 unsure 比例高达 56.9%，与其大量节选/批量上传有关，不代表实际能力更弱；opencode、cursor、omp 的完成度标注更完整。</p></div>
+
+<h2>3. 任务主题归纳</h2>
+<div class="card"><h3>按标题与摘要的关键词归类（多标签，可重叠）</h3>
+<div class="row"><div class="lbl" title="模型与 AI 工程">模型与 AI 工程</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c2)"></div></div>
+<div class="val">694 · 23.4%</div></div>
+<div class="row"><div class="lbl" title="调试与排错">调试与排错</div>
+<div class="bar"><div class="fill" style="width:73.8%;background:var(--c2)"></div></div>
+<div class="val">512 · 17.3%</div></div>
+<div class="row"><div class="lbl" title="脚本与自动化">脚本与自动化</div>
+<div class="bar"><div class="fill" style="width:62.1%;background:var(--c2)"></div></div>
+<div class="val">431 · 14.5%</div></div>
+<div class="row"><div class="lbl" title="构建与部署">构建与部署</div>
+<div class="bar"><div class="fill" style="width:52.6%;background:var(--c2)"></div></div>
+<div class="val">365 · 12.3%</div></div>
+<div class="row"><div class="lbl" title="测试与质量">测试与质量</div>
+<div class="bar"><div class="fill" style="width:50.4%;background:var(--c2)"></div></div>
+<div class="val">350 · 11.8%</div></div>
+<div class="row"><div class="lbl" title="Git 与协作">Git 与协作</div>
+<div class="bar"><div class="fill" style="width:45.8%;background:var(--c2)"></div></div>
+<div class="val">318 · 10.7%</div></div>
+<div class="row"><div class="lbl" title="文档与写作">文档与写作</div>
+<div class="bar"><div class="fill" style="width:38.8%;background:var(--c2)"></div></div>
+<div class="val">269 · 9.1%</div></div>
+<div class="row"><div class="lbl" title="配置与环境">配置与环境</div>
+<div class="bar"><div class="fill" style="width:21.6%;background:var(--c2)"></div></div>
+<div class="val">150 · 5.1%</div></div>
+<div class="row"><div class="lbl" title="前端与界面">前端与界面</div>
+<div class="bar"><div class="fill" style="width:20.9%;background:var(--c2)"></div></div>
+<div class="val">145 · 4.9%</div></div>
+<div class="row"><div class="lbl" title="重构与优化">重构与优化</div>
+<div class="bar"><div class="fill" style="width:19.9%;background:var(--c2)"></div></div>
+<div class="val">138 · 4.6%</div></div>
+<div class="row"><div class="lbl" title="后端与 API">后端与 API</div>
+<div class="bar"><div class="fill" style="width:19.5%;background:var(--c2)"></div></div>
+<div class="val">135 · 4.5%</div></div>
+<div class="row"><div class="lbl" title="数据处理与爬虫">数据处理与爬虫</div>
+<div class="bar"><div class="fill" style="width:15.9%;background:var(--c2)"></div></div>
+<div class="val">110 · 3.7%</div></div>
+<div class="row"><div class="lbl" title="数据库与数据">数据库与数据</div>
+<div class="bar"><div class="fill" style="width:13.5%;background:var(--c2)"></div></div>
+<div class="val">94 · 3.2%</div></div>
+<p class="muted" style="font-size:12px;margin:10px 0 0">另有 1,169 条无法归类。语言：英文 2,838 条（95.6%），中日韩 130 条（4.4%）。</p></div>
+
+<h3>高频具体场景（标题+笔记精确模式匹配）</h3>
+<div class="card"><table><thead><tr><th>场景</th><th>条数</th><th>占比</th><th>典型内容</th></tr></thead><tbody><tr><td><b>Web / 前端界面</b></td><td>639</td><td>21.5%</td><td class="muted">SvelteKit、React、Vue、UI 组件与页面开发</td></tr>
+<tr><td><b>多智能体 / 代理协作</b></td><td>619</td><td>20.9%</td><td class="muted">subagent、Agent 工具、消息传递与编排</td></tr>
+<tr><td><b>图像 / 音视频 / 动画</b></td><td>415</td><td>14.0%</td><td class="muted">Godot 动画审核、渲染、精灵与音频处理</td></tr>
+<tr><td><b>Git / PR / 提交</b></td><td>233</td><td>7.9%</td><td class="muted">commit、gitignore、PR 审查、分支合并</td></tr>
+<tr><td><b>安装 / 环境配置</b></td><td>178</td><td>6.0%</td><td class="muted">Linux/Bazzite、Docker、依赖与权限</td></tr>
+<tr><td><b>游戏开发 (Godot/Unreal)</b></td><td>128</td><td>4.3%</td><td class="muted">Godot 4.7 项目、Unreal 5、RPG 自动化</td></tr>
+<tr><td><b>浏览器 / 桌面自动化</b></td><td>127</td><td>4.3%</td><td class="muted">Wayland、Hyprland、tmux、Playwright</td></tr>
+<tr><td><b>数据集 / 训练 / 评测构建</b></td><td>109</td><td>3.7%</td><td class="muted">SFT、GRPO、评测 harness、模型训练</td></tr>
+<tr><td><b>安全评审 / 攻击模拟</b></td><td>73</td><td>2.5%</td><td class="muted">对抗性评审、attacker 角色、tamper 防御</td></tr>
+<tr><td><b>Ralph loop 迭代</b></td><td>71</td><td>2.4%</td><td class="muted">Godot 项目的自动迭代循环，全部 unsure</td></tr>
+<tr><td><b>定时 / 计划任务</b></td><td>47</td><td>1.6%</td><td class="muted">cron 驱动的巡检与日常脚本，失败率 51%</td></tr>
+<tr><td><b>中文前沿模型工作轨迹批次</b></td><td>49</td><td>1.7%</td><td class="muted">批量合并/整理中文轨迹数据集，全部 worked</td></tr></tbody></table></div>
+
+<h2>4. 工具行为与工作流特征</h2>
+<div class="grid g2">
+<div class="card"><h3>最常调用的工具 Top 15</h3>
+<div class="row"><div class="lbl" title="Bash">Bash</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c3)"></div></div>
+<div class="val">74,348</div></div>
+<div class="row"><div class="lbl" title="exec">exec</div>
+<div class="bar"><div class="fill" style="width:34.9%;background:var(--c3)"></div></div>
+<div class="val">25,935</div></div>
+<div class="row"><div class="lbl" title="bash">bash</div>
+<div class="bar"><div class="fill" style="width:26.2%;background:var(--c3)"></div></div>
+<div class="val">19,459</div></div>
+<div class="row"><div class="lbl" title="tool">tool</div>
+<div class="bar"><div class="fill" style="width:22.9%;background:var(--c3)"></div></div>
+<div class="val">17,042</div></div>
+<div class="row"><div class="lbl" title="exec_command">exec_command</div>
+<div class="bar"><div class="fill" style="width:15.3%;background:var(--c3)"></div></div>
+<div class="val">11,398</div></div>
+<div class="row"><div class="lbl" title="Read">Read</div>
+<div class="bar"><div class="fill" style="width:13.2%;background:var(--c3)"></div></div>
+<div class="val">9,831</div></div>
+<div class="row"><div class="lbl" title="shell">shell</div>
+<div class="bar"><div class="fill" style="width:10.8%;background:var(--c3)"></div></div>
+<div class="val">8,006</div></div>
+<div class="row"><div class="lbl" title="Edit">Edit</div>
+<div class="bar"><div class="fill" style="width:10.1%;background:var(--c3)"></div></div>
+<div class="val">7,484</div></div>
+<div class="row"><div class="lbl" title="read_file">read_file</div>
+<div class="bar"><div class="fill" style="width:9.8%;background:var(--c3)"></div></div>
+<div class="val">7,258</div></div>
+<div class="row"><div class="lbl" title="run_command">run_command</div>
+<div class="bar"><div class="fill" style="width:8.6%;background:var(--c3)"></div></div>
+<div class="val">6,378</div></div>
+<div class="row"><div class="lbl" title="Write">Write</div>
+<div class="bar"><div class="fill" style="width:6.1%;background:var(--c3)"></div></div>
+<div class="val">4,539</div></div>
+<div class="row"><div class="lbl" title="read">read</div>
+<div class="bar"><div class="fill" style="width:5.9%;background:var(--c3)"></div></div>
+<div class="val">4,394</div></div>
+<div class="row"><div class="lbl" title="PowerShell">PowerShell</div>
+<div class="bar"><div class="fill" style="width:3.9%;background:var(--c3)"></div></div>
+<div class="val">2,925</div></div>
+<div class="row"><div class="lbl" title="edit_file">edit_file</div>
+<div class="bar"><div class="fill" style="width:3.7%;background:var(--c3)"></div></div>
+<div class="val">2,775</div></div>
+<div class="row"><div class="lbl" title="edit">edit</div>
+<div class="bar"><div class="fill" style="width:3.2%;background:var(--c3)"></div></div>
+<div class="val">2,407</div></div>
+<p class="muted" style="font-size:12px;margin:10px 0 0"><b>命令执行类工具占绝对主导</b>：Bash / exec / bash / exec_command / shell 等合计超过 15 万次，约占全部工具调用的 60% 以上。这与「编码 Agent 在真实终端里改代码、跑测试、查日志」的定位一致。</p></div>
+<div class="card"><h3>代表性框架的工具偏好</h3>
+<h3 style="margin-top:12px">claude-code</h3><div class="row"><div class="lbl" title="Bash">Bash</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c1)"></div></div>
+<div class="val">64,060</div></div>
+<div class="row"><div class="lbl" title="Read">Read</div>
+<div class="bar"><div class="fill" style="width:12.5%;background:var(--c1)"></div></div>
+<div class="val">8,016</div></div>
+<div class="row"><div class="lbl" title="Edit">Edit</div>
+<div class="bar"><div class="fill" style="width:10.6%;background:var(--c1)"></div></div>
+<div class="val">6,792</div></div>
+<div class="row"><div class="lbl" title="Write">Write</div>
+<div class="bar"><div class="fill" style="width:5.5%;background:var(--c1)"></div></div>
+<div class="val">3,549</div></div>
+<div class="row"><div class="lbl" title="PowerShell">PowerShell</div>
+<div class="bar"><div class="fill" style="width:4.5%;background:var(--c1)"></div></div>
+<div class="val">2,862</div></div><h3 style="margin-top:12px">codex</h3><div class="row"><div class="lbl" title="exec">exec</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c1)"></div></div>
+<div class="val">16,774</div></div>
+<div class="row"><div class="lbl" title="exec_command">exec_command</div>
+<div class="bar"><div class="fill" style="width:51.1%;background:var(--c1)"></div></div>
+<div class="val">8,577</div></div>
+<div class="row"><div class="lbl" title="write_stdin">write_stdin</div>
+<div class="bar"><div class="fill" style="width:7.2%;background:var(--c1)"></div></div>
+<div class="val">1,204</div></div>
+<div class="row"><div class="lbl" title="apply_patch">apply_patch</div>
+<div class="bar"><div class="fill" style="width:6.5%;background:var(--c1)"></div></div>
+<div class="val">1,085</div></div>
+<div class="row"><div class="lbl" title="wait">wait</div>
+<div class="bar"><div class="fill" style="width:5.7%;background:var(--c1)"></div></div>
+<div class="val">960</div></div><h3 style="margin-top:12px">antigravity</h3><div class="row"><div class="lbl" title="read_file">read_file</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c1)"></div></div>
+<div class="val">4,860</div></div>
+<div class="row"><div class="lbl" title="run_command">run_command</div>
+<div class="bar"><div class="fill" style="width:82.4%;background:var(--c1)"></div></div>
+<div class="val">4,004</div></div>
+<div class="row"><div class="lbl" title="edit_file">edit_file</div>
+<div class="bar"><div class="fill" style="width:46.9%;background:var(--c1)"></div></div>
+<div class="val">2,279</div></div>
+<div class="row"><div class="lbl" title="write_file">write_file</div>
+<div class="bar"><div class="fill" style="width:20.1%;background:var(--c1)"></div></div>
+<div class="val">977</div></div>
+<div class="row"><div class="lbl" title="search_web">search_web</div>
+<div class="bar"><div class="fill" style="width:13.6%;background:var(--c1)"></div></div>
+<div class="val">663</div></div><h3 style="margin-top:12px">pi</h3><div class="row"><div class="lbl" title="bash">bash</div>
+<div class="bar"><div class="fill" style="width:100.0%;background:var(--c1)"></div></div>
+<div class="val">803</div></div>
+<div class="row"><div class="lbl" title="read">read</div>
+<div class="bar"><div class="fill" style="width:48.1%;background:var(--c1)"></div></div>
+<div class="val">386</div></div>
+<div class="row"><div class="lbl" title="mcp">mcp</div>
+<div class="bar"><div class="fill" style="width:12.6%;background:var(--c1)"></div></div>
+<div class="val">101</div></div>
+<div class="row"><div class="lbl" title="write">write</div>
+<div class="bar"><div class="fill" style="width:12.5%;background:var(--c1)"></div></div>
+<div class="val">100</div></div>
+<div class="row"><div class="lbl" title="edit">edit</div>
+<div class="bar"><div class="fill" style="width:11.5%;background:var(--c1)"></div></div>
+<div class="val">92</div></div>
+</div>
+</div>
+
+<h2>5. 数据质量与结构性洞察（重点）</h2>
+<div class="grid g2">
+<div class="card"><h3>必须注意的四类非典型样本</h3>
+<ul>
+<li><b>节选型片段 526 条（17.7%）</b>：notes 以 “Selected dialogue excerpts / Selected animation review notes” 等开头，只保留对话节选，中位仅 2 步，unsure 占 65%。</li>
+<li><b>≤2 步短轨迹 582 条（19.6%）</b>：其中 507 条属于上述节选，多为审核/评估用的输入片段而非完整会话。</li>
+<li><b>程序化/批量生成型 257 条（8.7%）</b>：如 “ONE iteration of a Ralph loop”（71 条）、中文前沿模型工作轨迹数据集合并批（49 条）、attacker/reviewer 角色提示、viability-gate 定时评测（24 条），具有明显的模板化与重复标题。</li>
+<li><b>合成/混合/未标注模型 209 条（7.0%）</b>：含 &lt;synthetic&gt;、mixed、model=null。</li>
+</ul>
+<p class="muted" style="font-size:12px">做训练或统计时建议先用 <code>notes</code> 前缀、<code>steps</code> 与标题模板做过滤分层，避免节选与批量样本扭曲分布。</p></div>
+<div class="card"><h3>隐私脱敏与反馈</h3>
+<ul>
+<li><b>脱敏非常密集</b>：抽样 100 个文件检测到约 6.7 万个占位符，高频为 <code>[USER_n]</code>、<code>[PERSON_n]</code>、<code>[ADDRESS_n]</code>、<code>[SECRET_n]</code>、<code>[PHONE_n]</code>、<code>[EMAIL_n]</code>。这是上传 CLI 三道清洗 + 残留脱敏的结果。</li>
+<li><b>图片 301 条 / 2,572 张</b>：仅索引记录数量，图片本体未随 trace 下载。</li>
+<li><b>用户反馈几乎为空</b>：2,968 条中仅 1 条含 feedback（“It did a good job on everything eventually”），outcome 是作者自评而非众包评分。</li>
+<li><b>notes 覆盖率 70.2%</b>（2,083 条），是判断轨迹完整度与真实结果的重要线索。</li>
+</ul></div>
+</div>
+
+<div class="note"><b>典型失败模式（48 条 failed + 部分 partly）</b>：① 会话在首个工具/审批处中断或用户打断；② 触发 usage limit / 额度耗尽后停止，未产出结果；③ 只读代码审查返回空回复或 git-diff 工具失败后放弃；④ 定时任务在采样/写结论前提前结束；⑤ 结论错误（如硬件故障归因错误）。</div>
+
+<h2>6. 长尾与极端样本</h2>
+<div class="card"><table><thead><tr><th>步数</th><th>大小</th><th>框架</th><th>结果</th><th>标题</th></tr></thead><tbody>
+<tr><td>6,801</td><td>8.3 MB</td><td>claude-code</td><td>worked</td><td>Majority-vote vs. gold rewards in GRPO: gradient analysis and training runs on a Slurm cluster</td></tr><tr><td>5,533</td><td>3.1 MB</td><td>omp</td><td>worked</td><td>中文前沿模型工作轨迹数据集（合并批 5/6，条目 2925-3740）</td></tr><tr><td>5,415</td><td>3.0 MB</td><td>omp</td><td>worked</td><td>中文前沿模型工作轨迹数据集（合并批 4/6，条目 2925-3740）</td></tr><tr><td>5,216</td><td>2.9 MB</td><td>omp</td><td>worked</td><td>中文前沿模型工作轨迹数据集（合并批 3/6，条目 2925-3740）</td></tr><tr><td>4,911</td><td>7.3 MB</td><td>omp</td><td>worked</td><td>中文前沿模型工作轨迹数据集（第 17/56 批）</td></tr><tr><td>4,564</td><td>2.7 MB</td><td>antigravity</td><td>unsure</td><td>检查当前的godot项目，太乱了，这盘起必须重下</td></tr><tr><td>4,481</td><td>2.7 MB</td><td>omp</td><td>worked</td><td>中文前沿模型工作轨迹数据集（合并批 2/6，条目 2925-3740）</td></tr><tr><td>4,200</td><td>5.5 MB</td><td>claude-code</td><td>unsure</td><td>we were working on vc go live... just rebuilt a fresh [SECRET_13]. review the</td></tr><tr><td>4,106</td><td>20.3 MB</td><td>codex</td><td>unsure</td><td>Desktop agent eval harness: local vs cloud routing, latency and accuracy on browser tasks</td></tr><tr><td>3,968</td><td>8.2 MB</td><td>claude-code</td><td>worked</td><td>Building a supersonic tunnel racer in Unreal Engine 5 from a spec, C++ and tests first</td></tr>
+</tbody></table>
+<p class="muted" style="font-size:12px;margin:12px 0 0">分布高度长尾：steps 中位数 28、p90 为 363、p99 达 3,323、最大 6,801；字节数中位数 56 KB 而最大 25.8 MB。极端样本多为自动化批处理、模型训练/评测或超长游戏项目会话。</p></div>
+
+<h2>7. 总结与使用建议</h2>
+<div class="card"><ul>
+<li><b>这是一份什么数据</b>：以真实编码 Agent 会话为主（claude-code 约六成、opencode 约两成），覆盖 17 种框架、114 种模型，核心是「终端命令驱动的代码开发、调试、测试、Git 与自动化」，全部 CC0 可自由用于训练与研究。</li>
+<li><b>独特价值</b>：非合成、带真实工具调用链（50 万条消息 / 25 万次调用）、统一 Hugging Face trace 格式、含作者自评 outcome 与摘要 notes，是少见的开放真实 Agent 轨迹语料。</li>
+<li><b>使用前必须分层</b>：约 18% 为节选、9% 为模板化批量生成、7% 模型标注异常；直接全量训练会引入大量 2 步残片与重复模板。建议按 <code>steps ≥ 10</code>、<code>notes</code> 非节选、标题去重进行清洗。</li>
+<li><b>合规与同步</b>：正文已被密集脱敏但仍建议二次扫描密钥；作者下架的 trace 会从索引移除，每日 09:00 的自动同步会持续更新并按 40 条/轮分批清理已下架文件。</li>
+</ul></div>
+
+<div class="sub" style="margin-top:34px">分析脚本：<code>analyze.py</code> · 结构化结果：<code>analysis.json</code> · 增量同步：<code>sync.py</code></div>
+</div></body></html>

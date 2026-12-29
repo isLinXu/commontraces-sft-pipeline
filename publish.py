@@ -103,6 +103,29 @@ def copy_artifacts():
     return copied, summary
 
 
+def copy_pages():
+    """刷新 GitHub Pages 的仪表盘副本与数据质量漏斗门户。"""
+    import glob
+    import subprocess
+    ct = os.path.join(WORK, "commontraces")
+    dash = os.path.join(ROOT, "docs", "dashboards")
+    os.makedirs(dash, exist_ok=True)
+    copied = []
+    for p in sorted(glob.glob(os.path.join(ct, "*.html"))):
+        dst = os.path.join(dash, os.path.basename(p))
+        with open(p, "rb") as fi, open(dst, "wb") as fo:
+            for chunk in iter(lambda: fi.read(1 << 20), b""):
+                fo.write(chunk)
+        copied.append(os.path.basename(p))
+    res = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "scripts", "render_pages.py"),
+         "--work", WORK, "--docs", os.path.join(ROOT, "docs")],
+        capture_output=True, text=True, check=True,
+    )
+    print(res.stdout.strip())
+    return copied
+
+
 def run(cmd, check=True):
     return subprocess.run(cmd, cwd=ROOT, check=check, capture_output=True, text=True)
 
@@ -119,6 +142,7 @@ def main():
         res = run(["bash", sync_sh])
         print(res.stdout.strip())
     copied, summary = copy_artifacts()
+    dashboards = copy_pages()
 
     before = {}
     if os.path.isfile(STATE):
@@ -131,6 +155,7 @@ def main():
     removed = sorted(k for k in before if k not in after)
     status = {
         "artifacts": copied,
+        "dashboards": dashboards,
         "index_rows": summary["index_rows"],
         "local_traces": summary["local_traces"],
         "funnel_passed": summary["funnel_passed"],

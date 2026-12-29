@@ -1,0 +1,196 @@
+{
+  "generated": 1798509068,
+  "generated_at": "2026-12-29 01:51 UTC",
+  "source_total": 13908,
+  "funnel_passed": 1838,
+  "selected_ratio": 13.22,
+  "estimated_tokens": 31440354,
+  "by_level": {
+    "L3": 640,
+    "L2": 624,
+    "L5": 122,
+    "L4": 452
+  },
+  "by_outcome": {
+    "partly": 386,
+    "worked": 1427,
+    "failed": 25
+  },
+  "rules": [
+    {
+      "key": "excerpt",
+      "name": "去节选片段",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "batch",
+      "name": "去批量模板",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "synthetic",
+      "name": "去合成/未知模型",
+      "category": "噪声",
+      "enabled": true
+    },
+    {
+      "key": "unsure",
+      "name": "去无明确结论",
+      "category": "标注",
+      "enabled": true
+    },
+    {
+      "key": "failed",
+      "name": "去失败样本",
+      "category": "标注",
+      "enabled": false
+    },
+    {
+      "key": "zero_tc",
+      "name": "去零工具调用",
+      "category": "结构",
+      "enabled": true
+    },
+    {
+      "key": "too_long",
+      "name": "限长",
+      "category": "结构",
+      "enabled": true,
+      "param": 64000
+    },
+    {
+      "key": "short",
+      "name": "去 L1 超短残片",
+      "category": "结构",
+      "enabled": true
+    }
+  ],
+  "stages": [
+    {
+      "key": "raw",
+      "label": "原始集",
+      "kept": 13908,
+      "drop": 0,
+      "tok": 876833184,
+      "step": 0,
+      "pass_rate_of_raw": 100.0,
+      "drop_rate_of_prev": 0.0,
+      "drop_rate_of_raw": 0.0,
+      "category": "结构",
+      "default_enabled": true
+    },
+    {
+      "key": "excerpt",
+      "label": "去节选片段",
+      "kept": 13292,
+      "drop": 616,
+      "tok": 876652910,
+      "step": 1,
+      "pass_rate_of_raw": 95.57,
+      "drop_rate_of_prev": 4.43,
+      "drop_rate_of_raw": 4.43,
+      "category": "噪声",
+      "default_enabled": true
+    },
+    {
+      "key": "batch",
+      "label": "去批量模板",
+      "kept": 10866,
+      "drop": 2426,
+      "tok": 725135067,
+      "step": 2,
+      "pass_rate_of_raw": 78.13,
+      "drop_rate_of_prev": 18.25,
+      "drop_rate_of_raw": 17.44,
+      "category": "噪声",
+      "default_enabled": true
+    },
+    {
+      "key": "synthetic",
+      "label": "去合成/未知模型",
+      "kept": 9302,
+      "drop": 1564,
+      "tok": 660372145,
+      "step": 3,
+      "pass_rate_of_raw": 66.88,
+      "drop_rate_of_prev": 14.39,
+      "drop_rate_of_raw": 11.25,
+      "category": "噪声",
+      "default_enabled": true
+    },
+    {
+      "key": "unsure",
+      "label": "去无明确结论",
+      "kept": 2771,
+      "drop": 6531,
+      "tok": 148536834,
+      "step": 4,
+      "pass_rate_of_raw": 19.92,
+      "drop_rate_of_prev": 70.21,
+      "drop_rate_of_raw": 46.96,
+      "category": "标注",
+      "default_enabled": true
+    },
+    {
+      "key": "zero_tc",
+      "label": "去零工具调用",
+      "kept": 2512,
+      "drop": 259,
+      "tok": 144633115,
+      "step": 5,
+      "pass_rate_of_raw": 18.06,
+      "drop_rate_of_prev": 9.35,
+      "drop_rate_of_raw": 1.86,
+      "category": "结构",
+      "default_enabled": true
+    },
+    {
+      "key": "too_long",
+      "label": "限长",
+      "kept": 1990,
+      "drop": 522,
+      "tok": 31752821,
+      "step": 6,
+      "pass_rate_of_raw": 14.31,
+      "drop_rate_of_prev": 20.78,
+      "drop_rate_of_raw": 3.75,
+      "category": "结构",
+      "default_enabled": true
+    },
+    {
+      "key": "short",
+      "label": "去 L1 超短残片",
+      "kept": 1838,
+      "drop": 152,
+      "tok": 31440354,
+      "step": 7,
+      "pass_rate_of_raw": 13.22,
+      "drop_rate_of_prev": 7.64,
+      "drop_rate_of_raw": 1.09,
+      "category": "结构",
+      "default_enabled": true
+    },
+    {
+      "key": "parse_ok",
+      "label": "正文可解析",
+      "kept": 1838,
+      "drop": 0,
+      "tok": 31440354,
+      "step": 8,
+      "pass_rate_of_raw": 13.22,
+      "drop_rate_of_prev": 0.0,
+      "drop_rate_of_raw": 0.0,
+      "category": "结构",
+      "default_enabled": true
+    }
+  ],
+  "top_drop": {
+    "key": "unsure",
+    "label": "去无明确结论",
+    "drop": 6531,
+    "drop_rate_of_raw": 46.96
+  },
+  "single_source": "pipeline/quality_rules.py"
+}
