@@ -44,7 +44,8 @@ def verify_parquet(path):
 
 def main(argv=None):
     args = parse_args(argv)
-    cfg = Config.load(args.config, overrides_from_args(args))
+    # 校验仅依赖已产出的 Parquet，不要求原始 sft.jsonl 存在（便于云端 CI 独立校验）
+    cfg = Config.load(args.config, overrides_from_args(args), require_input=False)
     tr, vr = cfg.out_path("train_file"), cfg.out_path("validation_file")
     n_tr, e_tr = verify_parquet(tr)
     n_vr, e_vr = verify_parquet(vr)

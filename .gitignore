@@ -7,8 +7,8 @@ pipeline/l3_slices/
 pipeline/*.json
 pipeline/*.html
 pipeline/*.log
-sft-parquet/data/*.parquet
 sft-parquet/data/__pycache__/
+.publish_state.json
 __pycache__/
 *.pyc
 .pytest_cache/

@@ -1,0 +1,50 @@
+name: Publish dataset to Hugging Face
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sft-parquet/data/**'
+      - 'sft-parquet/src/**'
+      - 'sft-parquet/config.json'
+      - 'hf-dataset/**'
+      - 'scripts/**'
+  schedule:
+    # UTC 03:00 = 北京时间 11:00，兜底检查并补发（本地 09:00 同步后通常已由 push 触发）
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: publish-hf
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install dependencies
+        run: python -m pip install --quiet 'pyarrow>=14' 'huggingface_hub>=0.24'
+
+      - name: Unit tests
+        run: python -m unittest discover -s sft-parquet/tests -v
+
+      - name: Verify Parquet integrity
+        working-directory: sft-parquet
+        run: python -m src.verify
+
+      - name: Publish dataset & card to Hugging Face
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python scripts/publish_hf.py

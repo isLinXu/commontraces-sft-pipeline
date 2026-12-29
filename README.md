@@ -27,7 +27,50 @@
 │   ├── src/                  # clean / schema / build / cli / verify
 │   ├── tests/                # 单元测试
 │   └── README.md             # schema 与 TRL SFTTrainer 接入示例
-└── sync_repo.sh              # 从本地工作区一键同步代码到本镜像
+├── hf-dataset/README.md      # Hugging Face 数据卡模板（发布时动态填充统计）
+├── scripts/                  # GitHub Actions 执行脚本
+│   ├── publish_hf.py         # 幂等上传 Parquet 与数据卡到 Hugging Face
+│   └── check_upstream.py     # 上游索引变化哨兵
+├── publish.py                # 本地每日发布器：同步代码+产物 → 提交推送 GitHub
+├── sync_repo.sh              # 从本地工作区一键同步代码到本镜像
+└── .github/workflows/
+    ├── publish-dataset.yml   # push / 定时 / 手动触发：校验 Parquet 并发布到 HF
+    └── upstream-watch.yml    # 每日定时检查上游索引是否有新增
+```
+
+## 每日自动发布链路
+
+```text
+本地 09:00 自动化
+  └─ commontraces/pipeline.sh（13GB traces 增量同步 → 漏斗 → 规范化 → 重建 Parquet）
+       └─ commontraces-sft-pipeline/publish.py（代码与 data/ 产物同步，有变化才 commit & push）
+            └─ GitHub Actions: publish-dataset.yml
+                 ├─ unittest + src.verify（schema / tool_call 配对 / 切分无重叠）
+                 └─ scripts/publish_hf.py（比对远端 manifest 幂等上传，动态更新数据卡）
+                      └─ gatilin/commontraces-sft-parquet
+
+GitHub Actions: upstream-watch.yml（每日 10:00）
+  └─ 轻量拉取上游 index.jsonl，与 data/LAST_SYNC.json 比对并在 Actions Summary 报告
+```
+
+全量原始 traces 约 13 GB，不适合每天在 GitHub Actions 里重复下载，因此增量同步留在本地；GitHub Actions 承担产物校验、幂等发布、定时兜底与上游哨兵。
+
+### 配置
+
+- GitHub Actions Secret：`HF_TOKEN`（具备 `gatilin/commontraces-sft-parquet` 写权限的 Hugging Face token）。
+- 本地发布器使用本机已登录的 `git` 与 `huggingface_hub` 凭证。
+
+### 手动触发
+
+```bash
+# 本地只推送代码与产物到 GitHub（由 Actions 完成校验与 HF 发布）
+python3 publish.py
+python3 publish.py --dry-run            # 预览变更文件
+
+# Actions 失败时本地兜底直传 Hugging Face
+python3 publish.py --push-hf
+
+# 或在 GitHub 网页 Actions → "Publish dataset to Hugging Face" → Run workflow
 ```
 
 ## 从零复现
@@ -50,7 +93,7 @@ python3 -m src.verify
 python3 -m unittest discover -s tests -v
 ```
 
-每日定时刷新可直接调用 `pipeline/pipeline.sh`；若希望同步重建 Parquet，在其末尾追加 `python3 ../sft-parquet/src.cli`。
+每日定时刷新可直接调用 `pipeline/pipeline.sh`；若希望同步重建 Parquet，在其末尾追加 `python3 ../sft-parquet/src.cli`，随后运行 `python3 publish.py` 推送全部更新。
 
 ## 流程概览
 
@@ -72,4 +115,4 @@ quality_rules.py（漏斗单一口径：去节选/批量模板/合成/unsure、�
 
 ## 同步本地改动
 
-在工作区根目录执行 `./commontraces-sft-pipeline/sync_repo.sh`，即可把 `commontraces/` 与 `commontraces-sft-parquet/` 的代码文件刷新到本镜像（自动排除 traces、数据集与大型 HTML 产物）。
+在工作区根目录执行 `python3 commontraces-sft-pipeline/publish.py`，即可刷新代码与 Parquet 产物、生成同步摘要并推送到本仓库（自动排除 traces、JSONL 与大型 HTML 产物）。仅同步代码不提交时执行 `./commontraces-sft-pipeline/sync_repo.sh`。

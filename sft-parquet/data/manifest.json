@@ -1,0 +1,86 @@
+{
+  "generated": 1798540606,
+  "input": "../commontraces/normalized/sft.jsonl",
+  "input_sha256": "e04377fceef6ec6a7ecf4b8652b54bac5d215088b7dea022b48a23899fb0aeb9",
+  "config": {
+    "input": {
+      "sft_jsonl": "../commontraces/normalized/sft.jsonl"
+    },
+    "output": {
+      "dir": "data",
+      "train_file": "train.parquet",
+      "validation_file": "validation.parquet",
+      "manifest_file": "manifest.json",
+      "audit_file": "audit.json"
+    },
+    "clean": {
+      "drop_system": false,
+      "merge_consecutive_system": true,
+      "max_tool_content_chars": 20000,
+      "raw_arguments_policy": "wrap",
+      "drop_unanswered_tool_calls": true,
+      "drop_orphan_tool_messages": true
+    },
+    "filter": {
+      "max_seq_len": 32768,
+      "min_messages": 2,
+      "max_messages": 0,
+      "tokenizer": null,
+      "levels": null,
+      "outcomes": null
+    },
+    "split": {
+      "val_ratio": 0.05,
+      "seed": 20261229,
+      "stratify_by": "level"
+    }
+  },
+  "schema": {
+    "id": "string",
+    "messages": "list<item: struct<role: string, content: string, tool_calls: list<item: struct<id: string, type: string, function: struct<name: string, arguments: string>>>, tool_call_id: string>>",
+    "level": "string",
+    "harness": "string",
+    "model": "string",
+    "outcome": "string",
+    "steps": "int64",
+    "est_tokens": "int64",
+    "n_messages": "int32",
+    "n_tool_calls": "int32",
+    "source_url": "string"
+  },
+  "counts": {
+    "input": 1838,
+    "kept": 1256,
+    "train": 1193,
+    "validation": 63,
+    "filtered": {
+      "over_max_seq_len": 582
+    }
+  },
+  "tokens": {
+    "mode": "chars/4",
+    "max_seq_len": 32768,
+    "p50": 16731,
+    "p90": 71437,
+    "p99": 128184,
+    "max": 693041,
+    "kept_total": 14074731,
+    "train_total": 13369839,
+    "validation_total": 704892
+  },
+  "files": {
+    "train": {
+      "path": "train.parquet",
+      "rows": 1193,
+      "bytes": 17877508,
+      "sha256": "2008c3524a13eaac8f717633d40dc3a17920c524fbc2e85ab11907a6af803b2e"
+    },
+    "validation": {
+      "path": "validation.parquet",
+      "rows": 63,
+      "bytes": 882539,
+      "sha256": "fbfa3f6fa2388add5f86988d221a6cbc406219b2a94dc965f316042b2ae170f6"
+    }
+  },
+  "elapsed_sec": 3.47
+}

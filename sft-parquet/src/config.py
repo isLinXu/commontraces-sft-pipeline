@@ -31,17 +31,18 @@ class Config:
     root: str = PROJECT_ROOT
 
     @classmethod
-    def load(cls, path: Optional[str] = None, overrides: Optional[Dict[str, Any]] = None) -> "Config":
+    def load(cls, path: Optional[str] = None, overrides: Optional[Dict[str, Any]] = None,
+             require_input: bool = True) -> "Config":
         cfg_path = resolve_path(path or "config.json") or os.path.join(PROJECT_ROOT, "config.json")
         with open(cfg_path, encoding="utf-8") as f:
             raw = json.load(f)
         if overrides:
             raw = deep_merge(raw, overrides)
         cfg = cls(raw=raw, root=os.path.dirname(os.path.abspath(cfg_path)))
-        cfg.validate()
+        cfg.validate(require_input=require_input)
         return cfg
 
-    def validate(self):
+    def validate(self, require_input: bool = True):
         s = self.raw.get("split", {})
         r = float(s.get("val_ratio", 0.05))
         if not (0 <= r < 1):
@@ -52,7 +53,7 @@ class Config:
         pol = self.raw.get("clean", {}).get("raw_arguments_policy", "wrap")
         if pol not in ("wrap", "keep", "drop"):
             raise ValueError("clean.raw_arguments_policy must be wrap | keep | drop")
-        if not self.input_path or not os.path.isfile(self.input_path):
+        if require_input and (not self.input_path or not os.path.isfile(self.input_path)):
             raise FileNotFoundError(f"input file not found: {self.input_path}")
 
     @property

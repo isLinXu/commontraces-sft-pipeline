@@ -1,0 +1,20 @@
+name: Upstream watch
+
+on:
+  schedule:
+    # UTC 02:00 = 北京时间 10:00，轻量检查上游 commontraces 索引是否变化
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Compare upstream index with last local sync
+        run: python scripts/check_upstream.py
