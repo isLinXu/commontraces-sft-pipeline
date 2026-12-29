@@ -28,4 +28,7 @@ run python3 health_viz.py
 run python3 export_clean.py
 run python3 normalize.py
 run python3 slice_l3.py
+# 重建 SFT Parquet、校验并自动发布（GitHub Actions 随后校验并同步到 Hugging Face）
+run bash -c 'cd ../commontraces-sft-parquet && python3 -m src.cli && python3 -m src.verify'
+run python3 ../commontraces-sft-pipeline/publish.py
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') pipeline done ===" | tee -a "$LOG"
