@@ -1,0 +1,15 @@
+# 原始数据与大型派生产物不入库
+pipeline/traces/
+pipeline/index.jsonl
+pipeline/clean_subset/
+pipeline/normalized/
+pipeline/l3_slices/
+pipeline/*.json
+pipeline/*.html
+pipeline/*.log
+sft-parquet/data/*.parquet
+sft-parquet/data/__pycache__/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store

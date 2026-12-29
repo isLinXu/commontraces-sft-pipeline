@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "commontraces-sft-parquet"
+version = "0.1.0"
+description = "Clean commontraces agent traces into Hugging Face Parquet datasets ready for SFT"
+requires-python = ">=3.9"
+dependencies = ["pyarrow>=14.0"]
+
+[project.optional-dependencies]
+exact-tokens = ["transformers>=4.40", "tokenizers>=0.19"]
+datasets = ["datasets>=2.18"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+ct-parquet = "src.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]

@@ -1,0 +1,33 @@
+{
+  "input": {
+    "sft_jsonl": "../pipeline/normalized/sft.jsonl"
+  },
+  "output": {
+    "dir": "data",
+    "train_file": "train.parquet",
+    "validation_file": "validation.parquet",
+    "manifest_file": "manifest.json",
+    "audit_file": "audit.json"
+  },
+  "clean": {
+    "drop_system": false,
+    "merge_consecutive_system": true,
+    "max_tool_content_chars": 20000,
+    "raw_arguments_policy": "wrap",
+    "drop_unanswered_tool_calls": true,
+    "drop_orphan_tool_messages": true
+  },
+  "filter": {
+    "max_seq_len": 32768,
+    "min_messages": 2,
+    "max_messages": 0,
+    "tokenizer": null,
+    "levels": null,
+    "outcomes": null
+  },
+  "split": {
+    "val_ratio": 0.05,
+    "seed": 20261229,
+    "stratify_by": "level"
+  }
+}
