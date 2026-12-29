@@ -267,6 +267,7 @@ footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:
 <footer>
   由 GitHub Actions 随每日增量同步自动更新 ·
   代码与流水线：<a href="https://github.com/isLinXu/commontraces-sft-pipeline">isLinXu/commontraces-sft-pipeline</a> ·
+  漏斗设计说明：<a href="https://github.com/isLinXu/commontraces-sft-pipeline/blob/main/QUALITY_FUNNEL.md">QUALITY_FUNNEL.md</a> ·
   结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a>
 </footer>
 </div>
