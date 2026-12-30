@@ -90,6 +90,8 @@
 
 站点由 `main` 分支的 `docs/` 目录自动构建，随每日同步刷新：[https://islinxu.github.io/commontraces-sft-pipeline/](https://islinxu.github.io/commontraces-sft-pipeline/)
 
+门户首页汇集**每日同步状态条**（上游索引、本地 traces、HF 原始镜像、Parquet 行数）、漏斗逐级统计与损耗排序、学科科研/前沿工程专题摘要、6 套仪表盘导航与结构化数据下载入口；所有看板与 `docs/data/*.json` 均由 `publish.py` 每日自动刷新。
+
 | 仪表盘 | 内容 |
 |---|---|
 | [漏斗门户](https://islinxu.github.io/commontraces-sft-pipeline/) | 漏斗规则、逐级统计、损耗排序、仪表盘导航 |
