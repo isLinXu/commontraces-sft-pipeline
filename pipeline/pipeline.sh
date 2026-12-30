@@ -16,7 +16,7 @@ run() {
 }
 
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') pipeline start (no-sync=$NSYNC) ===" | tee -a "$LOG"
-[ "$NSYNC" -eq 0 ] && run python3 sync.py --workers 4
+[ "$NSYNC" -eq 0 ] && run python3 sync.py --workers 4 --max-seconds 900
 run python3 deep_data.py
 run python3 difficulty.py
 run python3 viz.py
@@ -39,7 +39,7 @@ if [ -f ../commontraces-sft-pipeline/publish.py ]; then
 fi
 # 将每日拉取的原始 traces 增量镜像到 Hugging Face，随后把镜像状态推送回 GitHub
 if [ -f ../commontraces-sft-pipeline/scripts/mirror_raw_hf.py ]; then
-  run python3 ../commontraces-sft-pipeline/scripts/mirror_raw_hf.py --batch-size 100 --threads 12 \
+  run python3 ../commontraces-sft-pipeline/scripts/mirror_raw_hf.py --delta --prune --batch-size 100 --threads 12 \
     || echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN raw mirror failed, see RAW_MIRROR.json" | tee -a "$LOG"
   if [ -f ../commontraces-sft-pipeline/publish.py ]; then
     run python3 ../commontraces-sft-pipeline/publish.py

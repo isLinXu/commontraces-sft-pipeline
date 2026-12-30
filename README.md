@@ -13,7 +13,8 @@
 ```
 .
 ├── pipeline/                 # 同步、分析、漏斗、可视化、规范化全流程
-│   ├── sync.py               # 增量同步（按 bytes 校验、并发下载、分批清理）
+│   ├── sync.py               # 增量同步（按 bytes 校验、并发下载、分批清理、输出 sync_delta.json）
+│   ├── sync_delta.json       # 本次同步新增/下架清单，供原始 traces 精准镜像
 │   ├── quality_rules.py      # 难度层/主题/工具分类/质量漏斗的单一事实来源
 │   ├── pipeline.sh           # 每日一键刷新入口
 │   ├── analyze.py / report.py        # 全量语料概览报告
@@ -110,7 +111,7 @@
        │         ├─ unittest + src.verify（schema / tool_call 配对 / 切分无重叠）+ Pages 产物校验
        │         └─ scripts/publish_hf.py（比对远端 manifest 幂等上传，动态更新数据卡）
        │              └─ gatilin/commontraces-sft-parquet（清洗后 SFT Parquet）
-       ├─ scripts/mirror_raw_hf.py（按大小比对远端清单，分批 create_commit 增量上传原始 traces）
+       ├─ scripts/mirror_raw_hf.py --delta --prune（按 sync_delta.json 精准上传当日新增/变更 traces，并清理下架文件）
        │    └─ gatilin/commontraces-raw-mirror（index.jsonl + traces/*.jsonl + 同步状态）
        └─ publish.py（把 RAW_MIRROR.json 状态推回 GitHub）
 
@@ -119,7 +120,7 @@ GitHub Actions 定时哨兵
   └─ sync-health.yml（每日 10:15）：核对本地同步新鲜度、HF 原始镜像索引一致性与镜像状态
 ```
 
-GitHub 仓库不适合存放 14 GB / 1.9 万个原始 trace 文件（软上限 1 GB、单文件 100 MB），因此采用三层分工：**GitHub** 保存工作流代码、状态与 Pages，**HF 原始镜像**保存每日拉取的全量 traces，**HF SFT 数据集**保存清洗后 Parquet。首次全量镜像上传后，每日仅增量传输新增/变更文件（通常几十个），原始拉取与重建仍留在本地执行，云端负责校验、发布与健康哨兵。
+GitHub 仓库不适合存放 14 GB / 近 2 万个原始 trace 文件（软上限 1 GB、单文件 100 MB），因此采用三层分工：**GitHub** 保存工作流代码、状态与 Pages，**HF 原始镜像**保存每日拉取的原始 traces，**HF SFT 数据集**保存清洗后 Parquet。`sync.py` 每次同步都会写出 `sync_delta.json`（新增/下架清单），镜像器据此只传当天真正新增的文件，避免全量比对；原始拉取与重建仍留在本地执行，云端负责校验、发布与健康哨兵。首次全量历史补传受网络上行带宽限制（约 0.9 MB/s），可独立后台断点续传，不阻塞每日增量同步。
 
 ### 配置
 
@@ -136,10 +137,12 @@ python3 publish.py --dry-run            # 预览变更文件
 # Actions 失败时本地兜底直传清洗后 Parquet
 python3 publish.py --push-hf
 
-# 单独增量镜像原始 traces（可先 dry-run 预览变更）
-python3 scripts/mirror_raw_hf.py --dry-run
+# 单独镜像当日拉取的原始 traces（按 sync_delta.json；可先 dry-run 预览）
+python3 scripts/mirror_raw_hf.py --delta --prune --dry-run
+python3 scripts/mirror_raw_hf.py --delta --prune --batch-size 100 --threads 12
+
+# 断点续传全量历史 traces（后台运行，受上行带宽限制，可随时中断重跑）
 python3 scripts/mirror_raw_hf.py --batch-size 100 --threads 12
-python3 scripts/mirror_raw_hf.py --prune        # 同时清理上游已下架的 traces
 
 # 或在 GitHub 网页 Actions → "Publish dataset to Hugging Face" / "Daily sync health" → Run workflow
 ```

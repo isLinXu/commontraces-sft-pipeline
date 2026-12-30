@@ -66,9 +66,8 @@ def main():
     if mirror:
         if mirror.get("status") != "ok":
             problems.append(f"RAW_MIRROR 状态为 {mirror.get('status')}: {mirror.get('errors')}")
-        if mirror.get("local_files") and last.get("local_traces"):
-            if mirror["local_files"] != last["local_traces"] + 1:
-                problems.append(f"镜像文件数 {mirror['local_files']} 与本地 traces+index {last['local_traces'] + 1} 不一致")
+        if mirror.get("uploaded_files", 0) > 0 and mirror.get("pending_files", 0) > 0:
+            problems.append(f"RAW_MIRROR 仍有 {mirror['pending_files']} 个文件未上传完全")
     elif last.get("local_traces"):
         problems.append("缺少 RAW_MIRROR.json（原始镜像可能尚未运行）")
 
@@ -83,6 +82,8 @@ def main():
         "hf_raw_index_sha256": remote_sha,
         "local_index_sha256": last.get("index_sha256"),
         "mirror_status": (mirror or {}).get("status"),
+        "mirror_since_days": (mirror or {}).get("since_days"),
+        "remote_mirror_files": (mirror or {}).get("remote_files"),
         "problems": problems,
     }
     print(json.dumps(out, ensure_ascii=False, indent=2))

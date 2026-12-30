@@ -71,6 +71,10 @@ def main():
     ap.add_argument("--batch-size", type=int, default=150)
     ap.add_argument("--threads", type=int, default=8)
     ap.add_argument("--limit", type=int, default=0, help="Only upload the first N pending files")
+    ap.add_argument("--since-days", type=int, default=0,
+                    help="Only mirror traces modified within N days (0 = all; index.jsonl always included)")
+    ap.add_argument("--delta", action="store_true",
+                    help="Mirror only files listed in commontraces/sync_delta.json plus index.jsonl")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--prune", action="store_true", help="Delete remote traces missing locally")
     ap.add_argument("--retries", type=int, default=3)
@@ -92,7 +96,18 @@ def main():
 
     local = collect_local(args.work)
     local_map = {k: v for k, v in local}
-    pending = [(k, p, os.path.getsize(p)) for k, p in local
+    delta_path = os.path.join(args.work, "commontraces", "sync_delta.json")
+    if args.delta and os.path.isfile(delta_path):
+        delta = json.load(open(delta_path, encoding="utf-8"))
+        keys = ["index.jsonl"] + [k for k in (delta.get("added") or []) if k in local_map]
+        in_scope = [(k, local_map[k]) for k in dict.fromkeys(keys)]
+        scope = "delta"
+    else:
+        cutoff = time.time() - args.since_days * 86400 if args.since_days > 0 else None
+        in_scope = [(k, p) for k, p in local
+                    if k == "index.jsonl" or cutoff is None or os.path.getmtime(p) >= cutoff]
+        scope = "since_days" if cutoff else "full"
+    pending = [(k, p, os.path.getsize(p)) for k, p in in_scope
                if remote.get(k) != os.path.getsize(p)]
     if args.limit:
         pending = pending[:args.limit]
@@ -100,8 +115,11 @@ def main():
 
     plan = {
         "repo": args.repo,
+        "scope": scope,
+        "since_days": args.since_days,
         "local_files": len(local),
         "local_bytes": sum(os.path.getsize(p) for _, p in local),
+        "scope_files": len(in_scope),
         "remote_files": len(remote),
         "pending_files": len(pending),
         "pending_bytes": sum(s for _, _, s in pending),
