@@ -51,6 +51,10 @@ code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11px;c
 .clink{color:var(--a);font-size:12px;margin-top:10px}
 .badge{font-size:10px;background:rgba(88,166,255,.16);color:var(--a);border-radius:4px;padding:2px 6px;vertical-align:middle}
 .note{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--txt)}
+.statusbar{display:flex;flex-wrap:wrap;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:22px;font-size:12px}
+.sitem{display:flex;flex-direction:column;gap:2px}
+.sitem em{font-style:normal;color:var(--mut)}
+.sitem b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--c)}
 footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
 </style>
 </head>
@@ -59,8 +63,10 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <header>
   <h1>commontraces 数据质量分析漏斗</h1>
   <div class="sub">源数据：<a href="https://commontraces.org/download-data">commontraces.org</a>（CC0-1.0） ·
-    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-30 02:23 UTC · 页面生成：2026-12-30 08:25 UTC</div>
+    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-30 02:23 UTC · 页面生成：2026-12-30 08:32 UTC</div>
 </header>
+
+<div class="statusbar"><span class='sitem'><em>最近同步</em><b>2026-12-30T16:32:25+08:00</b></span><span class='sitem'><em>上游索引</em><b>20,665</b></span><span class='sitem'><em>本地 traces</em><b>18,922</b></span><span class='sitem'><em>HF 原始镜像</em><b>213 文件</b></span><span class='sitem'><em>SFT Parquet</em><b>1,433 / 76 行</b></span></div>
 
 <div class="kpis">
   <div class="kpi"><div class="k">原始轨迹</div><div class="v">18,799</div><div class="d">索引全量本地轨迹</div></div>
@@ -204,7 +210,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   通过后分布：L2 832 / L3 706 / L4 516 / L5 124；结果构成：failed 26 / partly 449 / worked 1,703。
 </div>
 
-<h2>4. 交互式可视化仪表盘</h2>
+<h2>4. 学科科研 · 前沿工程专题挖掘</h2>
+<div class="sub" style="margin-bottom:10px">基于标题、notes 与首条用户消息的高置信短语扫描；学科/前沿工程在通用漏斗中通过率偏低，其中 <code>gek swarm pijl-silicon</code> 1,721 条为真实芯片 EDA 协作但被批量规则剔除，详见专题仪表盘。</div>
+<div class='panel' style='overflow-x:auto'><table><thead><tr><th>专题组</th><th class='num'>高置信命中</th><th class='num'>占语料</th><th class='num'>漏斗通过</th><th class='num'>通过率</th><th>细分方向</th></tr></thead><tbody><tr><td><b>科研与学科</b></td><td class='num'>1,200</td><td class='num'>6.4%</td><td class='num'>51</td><td class='num'>4.2%</td><td>数学与统计 · 物理与天文 · 化学与材料 · 生物与医学 · 地球与气候</td></tr><tr><td><b>前沿工程</b></td><td class='num'>2,220</td><td class='num'>11.8%</td><td class='num'>49</td><td class='num'>2.2%</td><td>半导体与芯片 EDA · 机器人与自动控制 · 嵌入式与硬件固件 · CAD 与机械制造 · 航空航天与能源</td></tr><tr><td><b>生产环境工程</b></td><td class='num'>1,016</td><td class='num'>5.4%</td><td class='num'>37</td><td class='num'>3.6%</td><td>部署与基础设施 · 可观测与运维 · 数据库与数据运维 · 性能与容量工程</td></tr></tbody></table></div>
+
+<h2>5. 交互式可视化仪表盘</h2>
 <div class="cards">
         <a class="card" href="dashboards/deep_dashboard.html">
           <div class="ctitle">深度仪表盘 · 质量漏斗主视图 <span class='badge'>★ 漏斗交互入口</span></div>
@@ -236,6 +246,20 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
           <div class="cdesc">早期 2,968 条语料的归纳总结与基础统计（历史快照）</div>
           <div class="clink">打开仪表盘 →</div>
         </a></div>
+
+<h2>6. 数据与研究入口</h2>
+<div class="panel">
+  <div class="sub" style="margin-bottom:8px">结构化统计与可直接用于 SFT 训练的数据集：</div>
+  <div>
+    <a href="https://huggingface.co/datasets/gatilin/commontraces-sft-parquet">Hugging Face · 清洗后 SFT Parquet</a> ·
+    <a href="https://huggingface.co/datasets/gatilin/commontraces-raw-mirror">Hugging Face · 每日原始 traces 镜像</a> ·
+    <a href="https://github.com/isLinXu/commontraces-sft-pipeline">GitHub · 完整流水线与自动发布</a>
+    <br><br>
+    <a href="data/funnel.json">funnel.json</a> ·
+    <a href="data/quality_rules.json">quality_rules.json</a> ·
+    <a href="data/domain_scan.json">domain_scan.json</a>
+  </div>
+</div>
 
 <footer>
   由 GitHub Actions 随每日增量同步自动更新 ·

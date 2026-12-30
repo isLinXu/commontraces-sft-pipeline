@@ -87,8 +87,11 @@ def fmt(n):
     return f"{n:,}"
 
 
-def render_html(data, built_at):
+def render_html(data, built_at, sync=None, mirror=None, domain=None):
     e = html.escape
+    sync = sync or {}
+    mirror = mirror or {}
+    domain = domain or {}
     stages = data["stages"]
     raw = stages[0]["kept"]
     kept = data["funnel_passed"]
@@ -152,6 +155,40 @@ def render_html(data, built_at):
     oc = data["by_outcome"]
     oc_txt = " / ".join(f"{k} {fmt(v)}" for k, v in sorted(oc.items()))
     top = data["top_drop"] or {"label": "—", "drop": 0, "drop_rate_of_raw": 0}
+
+    # 同步状态条
+    pq = sync.get("parquet_counts") or {}
+    status_items = [
+        ("最近同步", e(sync.get("synced_at") or "未知")),
+        ("上游索引", fmt(sync["index_rows"]) if sync.get("index_rows") else "—"),
+        ("本地 traces", fmt(sync["local_traces"]) if sync.get("local_traces") else "—"),
+        ("HF 原始镜像", f"{fmt(mirror['remote_files'])} 文件" if mirror.get("remote_files") else "—"),
+        ("SFT Parquet", f"{fmt(pq.get('train', 0))} / {fmt(pq.get('validation', 0))} 行" if pq else "—"),
+    ]
+    status_html = "".join(
+        f"<span class='sitem'><em>{k}</em><b>{v}</b></span>" for k, v in status_items)
+
+    # 专题挖掘摘要
+    dom_groups = domain.get("groups") or {}
+    dom_rows = []
+    for gname in ["科研与学科", "前沿工程", "生产环境工程"]:
+        g = dom_groups.get(gname)
+        if not g:
+            continue
+        dom_rows.append(
+            f"<tr><td><b>{e(gname)}</b></td><td class='num'>{fmt(g['total'])}</td>"
+            f"<td class='num'>{g['share_of_corpus']:.1f}%</td>"
+            f"<td class='num'>{fmt(g['passed'])}</td>"
+            f"<td class='num'>{g['pass_rate']:.1f}%</td>"
+            f"<td>{e(' · '.join((g.get('domains') or [])[:5]))}</td></tr>"
+        )
+    dom_table = (
+        "<div class='panel' style='overflow-x:auto'><table>"
+        "<thead><tr><th>专题组</th><th class='num'>高置信命中</th><th class='num'>占语料</th>"
+        "<th class='num'>漏斗通过</th><th class='num'>通过率</th><th>细分方向</th></tr></thead>"
+        f"<tbody>{''.join(dom_rows)}</tbody></table></div>"
+        if dom_rows else "<div class='panel sub'>暂无专题扫描数据</div>"
+    )
 
     cards = []
     for fn, title, desc, badge in DASHBOARDS:
@@ -217,6 +254,10 @@ code{{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:11px;
 .clink{{color:var(--a);font-size:12px;margin-top:10px}}
 .badge{{font-size:10px;background:rgba(88,166,255,.16);color:var(--a);border-radius:4px;padding:2px 6px;vertical-align:middle}}
 .note{{background:rgba(88,166,255,.08);border:1px solid rgba(88,166,255,.3);border-radius:8px;padding:12px 16px;font-size:13px;color:var(--txt)}}
+.statusbar{{display:flex;flex-wrap:wrap;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;margin-bottom:22px;font-size:12px}}
+.sitem{{display:flex;flex-direction:column;gap:2px}}
+.sitem em{{font-style:normal;color:var(--mut)}}
+.sitem b{{font-weight:600;font-variant-numeric:tabular-nums;color:var(--c)}}
 footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}}
 </style>
 </head>
@@ -227,6 +268,8 @@ footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:
   <div class="sub">源数据：<a href="https://commontraces.org/download-data">commontraces.org</a>（CC0-1.0） ·
     口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：{e(data['generated_at'])} · 页面生成：{e(built_at)}</div>
 </header>
+
+<div class="statusbar">{status_html}</div>
 
 <div class="kpis">
   <div class="kpi"><div class="k">原始轨迹</div><div class="v">{fmt(raw)}</div><div class="d">索引全量本地轨迹</div></div>
@@ -263,8 +306,26 @@ footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:
   通过后分布：{e(lv_txt)}；结果构成：{e(oc_txt)}。
 </div>
 
-<h2>4. 交互式可视化仪表盘</h2>
+<h2>4. 学科科研 · 前沿工程专题挖掘</h2>
+<div class="sub" style="margin-bottom:10px">基于标题、notes 与首条用户消息的高置信短语扫描；学科/前沿工程在通用漏斗中通过率偏低，其中 <code>gek swarm pijl-silicon</code> 1,721 条为真实芯片 EDA 协作但被批量规则剔除，详见专题仪表盘。</div>
+{dom_table}
+
+<h2>5. 交互式可视化仪表盘</h2>
 <div class="cards">{''.join(cards)}</div>
+
+<h2>6. 数据与研究入口</h2>
+<div class="panel">
+  <div class="sub" style="margin-bottom:8px">结构化统计与可直接用于 SFT 训练的数据集：</div>
+  <div>
+    <a href="https://huggingface.co/datasets/gatilin/commontraces-sft-parquet">Hugging Face · 清洗后 SFT Parquet</a> ·
+    <a href="https://huggingface.co/datasets/gatilin/commontraces-raw-mirror">Hugging Face · 每日原始 traces 镜像</a> ·
+    <a href="https://github.com/isLinXu/commontraces-sft-pipeline">GitHub · 完整流水线与自动发布</a>
+    <br><br>
+    <a href="data/funnel.json">funnel.json</a> ·
+    <a href="data/quality_rules.json">quality_rules.json</a> ·
+    <a href="data/domain_scan.json">domain_scan.json</a>
+  </div>
+</div>
 
 <footer>
   由 GitHub Actions 随每日增量同步自动更新 ·
@@ -300,9 +361,20 @@ def main():
         with open(domain_src, "rb") as fi, open(os.path.join(args.docs, "data", "domain_scan.json"), "wb") as fo:
             for chunk in iter(lambda: fi.read(1 << 20), b""):
                 fo.write(chunk)
+    def read_json(path):
+        if os.path.isfile(path):
+            try:
+                return json.load(open(path, encoding="utf-8"))
+            except Exception:
+                return {}
+        return {}
+
+    sync = read_json(os.path.join(ROOT, "sft-parquet", "data", "LAST_SYNC.json"))
+    mirror = read_json(os.path.join(ROOT, "sft-parquet", "data", "RAW_MIRROR.json"))
+    domain = read_json(os.path.join(args.docs, "data", "domain_scan.json"))
     built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open(os.path.join(args.docs, "index.html"), "w", encoding="utf-8") as f:
-        f.write(render_html(data, built_at))
+        f.write(render_html(data, built_at, sync, mirror, domain))
     print(json.dumps({"status": "ok", "raw": data["source_total"], "passed": data["funnel_passed"],
                       "top_drop": data["top_drop"], "docs": args.docs}, ensure_ascii=False))
 
