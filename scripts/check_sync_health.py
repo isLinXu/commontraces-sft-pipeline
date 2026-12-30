@@ -66,8 +66,8 @@ def main():
     if mirror:
         if mirror.get("status") != "ok":
             problems.append(f"RAW_MIRROR 状态为 {mirror.get('status')}: {mirror.get('errors')}")
-        if mirror.get("uploaded_files", 0) > 0 and mirror.get("pending_files", 0) > 0:
-            problems.append(f"RAW_MIRROR 仍有 {mirror['pending_files']} 个文件未上传完全")
+        if (mirror.get("pending_files") or 0) > (mirror.get("uploaded_files") or 0):
+            problems.append(f"RAW_MIRROR 计划 {mirror.get('pending_files')} 个文件，仅上传 {mirror.get('uploaded_files')} 个")
     elif last.get("local_traces"):
         problems.append("缺少 RAW_MIRROR.json（原始镜像可能尚未运行）")
 
