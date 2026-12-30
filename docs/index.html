@@ -59,7 +59,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <header>
   <h1>commontraces 数据质量分析漏斗</h1>
   <div class="sub">源数据：<a href="https://commontraces.org/download-data">commontraces.org</a>（CC0-1.0） ·
-    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-30 02:23 UTC · 页面生成：2026-12-30 02:25 UTC</div>
+    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-30 02:23 UTC · 页面生成：2026-12-30 07:38 UTC</div>
 </header>
 
 <div class="kpis">
@@ -221,6 +221,11 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
           <div class="cdesc">错误归因、恢复能力、上下文膨胀曲线、效率前沿散点、诊断案例时间线</div>
           <div class="clink">打开仪表盘 →</div>
         </a>
+        <a class="card" href="dashboards/domain_dashboard.html">
+          <div class="ctitle">学科科研 · 前沿工程专题 <span class='badge'>专题挖掘</span></div>
+          <div class="cdesc">高置信学科/前沿工程/生产环境专题扫描、漏斗通过与剔除候选样本下钻（含 gek silicon 芯片 EDA 富矿）</div>
+          <div class="clink">打开仪表盘 →</div>
+        </a>
         <a class="card" href="dashboards/difficulty_dashboard.html">
           <div class="ctitle">难度分层概览 </div>
           <div class="cdesc">L1–L5 难度分层、复合难度分 D、主题与工具类别分布</div>
@@ -236,7 +241,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
   由 GitHub Actions 随每日增量同步自动更新 ·
   代码与流水线：<a href="https://github.com/isLinXu/commontraces-sft-pipeline">isLinXu/commontraces-sft-pipeline</a> ·
   漏斗设计说明：<a href="https://github.com/isLinXu/commontraces-sft-pipeline/blob/main/QUALITY_FUNNEL.md">QUALITY_FUNNEL.md</a> ·
-  结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a>
+  结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a> / <a href="data/domain_scan.json">domain_scan.json</a>
 </footer>
 </div>
 </body>

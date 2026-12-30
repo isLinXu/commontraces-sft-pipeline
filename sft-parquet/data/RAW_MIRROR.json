@@ -1,0 +1,18 @@
+{
+  "repo": "gatilin/commontraces-raw-mirror",
+  "local_files": 18800,
+  "local_bytes": 14115549919,
+  "remote_files": 0,
+  "pending_files": 10,
+  "pending_bytes": 12019785,
+  "stale_remote_files": 0,
+  "dry_run": false,
+  "status": "ok",
+  "uploaded_files": 10,
+  "uploaded_bytes": 12019785,
+  "pruned_files": 0,
+  "errors": [],
+  "elapsed_sec": 9.9,
+  "checked_at": "2026-12-30T15:35:21+08:00",
+  "url": "https://huggingface.co/datasets/gatilin/commontraces-raw-mirror"
+}

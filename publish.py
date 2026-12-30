@@ -87,7 +87,7 @@ def copy_artifacts():
     src = os.path.join(WORK, "commontraces-sft-parquet", "data")
     dst = os.path.join(ROOT, "sft-parquet", "data")
     os.makedirs(dst, exist_ok=True)
-    names = ["train.parquet", "validation.parquet", "manifest.json", "audit.json"]
+    names = ["train.parquet", "validation.parquet", "manifest.json", "audit.json", "RAW_MIRROR.json"]
     copied = []
     for name in names:
         p = os.path.join(src, name)

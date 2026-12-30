@@ -3,7 +3,8 @@
 从 [commontraces.org](https://commontraces.org/download-data)（CC0-1.0）增量同步全量 Agent 轨迹，经过质量漏斗清洗、难度分层、多维可视化诊断与消息规范化，最终导出为 Hugging Face Parquet 数据集，供 SFT 训练直接读取。
 
 - **GitHub Pages**：[数据质量分析漏斗与可视化门户](https://islinxu.github.io/commontraces-sft-pipeline/)
-- **Hugging Face 数据集**：[gatilin/commontraces-sft-parquet](https://huggingface.co/datasets/gatilin/commontraces-sft-parquet)
+- **Hugging Face · 清洗后 SFT 数据集**：[gatilin/commontraces-sft-parquet](https://huggingface.co/datasets/gatilin/commontraces-sft-parquet)
+- **Hugging Face · 每日原始 traces 镜像**：[gatilin/commontraces-raw-mirror](https://huggingface.co/datasets/gatilin/commontraces-raw-mirror)
 - **漏斗设计说明**：[QUALITY_FUNNEL.md](QUALITY_FUNNEL.md)
 - **许可证**：源数据 CC0-1.0；本仓库代码 MIT
 
@@ -20,30 +21,37 @@
 │   ├── deep_data.py / deep_viz.py    # 15 细桶、漏斗交互、样本浏览器
 │   ├── relation_data.py / relation_viz.py  # Sankey、转移矩阵、motif、轨迹显微镜
 │   ├── health_data.py / health_viz.py      # 错误归因、恢复、上下文膨胀、失效诊断
+│   ├── domain_scan.py / domain_viz.py      # 学科科研 / 前沿工程 / 生产环境专题扫描与下钻
 │   ├── export_clean.py       # 漏斗规则导出干净子集
 │   ├── normalize.py          # 规范化为 {id, messages, metadata}
 │   ├── slice_l3.py           # L3 按主题/模型/token 预算切片
 │   └── DATASHEET.md          # 干净子集数据卡
-├── sft-parquet/              # 独立 Parquet 构建项目
+├── sft-parquet/              # 独立 Parquet 构建项目与每日同步状态
 │   ├── config.json           # 清洗/过滤/切分配置
 │   ├── src/                  # clean / schema / build / cli / verify
 │   ├── tests/                # 单元测试
+│   ├── data/LAST_SYNC.json   # 最近一次同步/重建状态
+│   ├── data/RAW_MIRROR.json  # 最近一次原始 traces 镜像状态
 │   └── README.md             # schema 与 TRL SFTTrainer 接入示例
-├── hf-dataset/README.md      # Hugging Face 数据卡模板（发布时动态填充统计）
+├── hf-dataset/README.md      # SFT 数据集卡模板（发布时动态填充统计）
+├── hf-dataset-raw/README.md  # 原始 traces 镜像数据卡
 ├── scripts/                  # GitHub Actions 与页面生成脚本
-│   ├── publish_hf.py         # 幂等上传 Parquet 与数据卡到 Hugging Face
+│   ├── publish_hf.py         # 幂等上传清洗后 Parquet 与数据卡到 Hugging Face
+│   ├── mirror_raw_hf.py      # 幂等增量镜像 14GB 原始 traces 到 Hugging Face
+│   ├── check_sync_health.py  # 核对 GitHub / 双 HF 仓库的同步一致性
 │   ├── check_upstream.py     # 上游索引变化哨兵
 │   └── render_pages.py       # 从漏斗清单与 quality_rules.py 生成 Pages 门户
 ├── docs/                     # GitHub Pages 站点（main/docs 自动发布）
 │   ├── index.html            # 数据质量漏斗门户（规则、逐级统计、损耗、仪表盘入口）
-│   ├── dashboards/           # 5 套交互式诊断仪表盘副本
-│   └── data/                 # funnel.json / quality_rules.json
+│   ├── dashboards/           # 6 套交互式诊断仪表盘副本
+│   └── data/                 # funnel.json / quality_rules.json / domain_scan.json
 ├── QUALITY_FUNNEL.md         # 漏斗设计、规则与口径一致性说明
 ├── publish.py                # 本地每日发布器：同步代码+产物+Pages → 提交推送 GitHub
 ├── sync_repo.sh              # 从本地工作区一键同步代码到本镜像
 └── .github/workflows/
     ├── publish-dataset.yml   # push / 定时 / 手动触发：校验 Parquet 并发布到 HF
-    └── upstream-watch.yml    # 每日定时检查上游索引是否有新增
+    ├── upstream-watch.yml    # 每日定时检查上游索引是否有新增
+    └── sync-health.yml       # 每日复核 GitHub / HF 双仓库同步状态
 ```
 
 ## 数据质量分析漏斗
@@ -61,21 +69,21 @@
 | 7 | `too_long` 限长 | 结构 | 开 | 估算 token > 64,000（`chars/4`） |
 | 8 | `short` 去 L1 超短残片 | 结构 | 开 | `steps <= 10` |
 
-逐级统计（2026-12-29 快照，每日随同步自动更新；最新值见 [Pages 漏斗门户](https://islinxu.github.io/commontraces-sft-pipeline/) 与 [`docs/data/funnel.json`](docs/data/funnel.json)）：
+逐级统计（2026-12-30 快照，每日随同步自动更新；最新值见 [Pages 漏斗门户](https://islinxu.github.io/commontraces-sft-pipeline/) 与 [`docs/data/funnel.json`](docs/data/funnel.json)）：
 
 | 阶段 | 本级剔除 | 累计保留 | 占总保留率 | 估算 token |
 |---|---:|---:|---:|---:|
-| 原始集 | — | 13,908 | 100.0% | 876,833,184 |
-| 去节选片段 | −616 | 13,292 | 95.6% | 876,652,910 |
-| 去批量模板 | −2,426 | 10,866 | 78.1% | 725,135,067 |
-| 去合成/未知模型 | −1,564 | 9,302 | 66.9% | 660,372,145 |
-| 去无明确结论 | **−6,531** | 2,771 | 19.9% | 148,536,834 |
-| 去零工具调用 | −259 | 2,512 | 18.1% | 144,633,115 |
-| 限长 ≤64k | −522 | 1,990 | 14.3% | 31,752,821 |
-| 去 L1 超短残片 | −152 | **1,838** | **13.2%** | 31,440,354 |
-| 正文可解析 | 0 | 1,838 | 13.2% | 31,440,354 |
+| 原始集 | — | 18,799 | 100.0% | 1,298,443,425 |
+| 去节选片段 | −616 | 18,183 | 96.7% | 1,298,263,151 |
+| 去批量模板 | −2,430 | 15,753 | 83.8% | 1,146,232,693 |
+| 去合成/未知模型 | −1,578 | 14,175 | 75.4% | 1,077,843,012 |
+| 去无明确结论 | **−10,842** | 3,333 | 17.7% | 178,777,211 |
+| 去零工具调用 | −299 | 3,034 | 16.1% | 174,185,503 |
+| 限长 ≤64k | −630 | 2,404 | 12.8% | 45,112,072 |
+| 去 L1 超短残片 | −226 | **2,178** | **11.6%** | 43,091,445 |
+| 正文可解析 | 0 | 2,178 | 11.6% | 43,091,445 |
 
-**关键结论**：最大单一损耗是 `unsure`（−6,531，占原始集 47.0%），其次为批量模板（−2,426）与合成/未知模型（−1,564）。源数据 `outcome` 标注不可靠——大量含真实工具报错的轨迹被标为 `unsure`，因此筛选训练数据时不能只看 `outcome`；详细设计与下钻方法见 [QUALITY_FUNNEL.md](QUALITY_FUNNEL.md)。
+**关键结论**：最大单一损耗是 `unsure`（−10,842，占原始集 57.7%），其次为批量模板（−2,430）与合成/未知模型（−1,578）。源数据 `outcome` 标注不可靠——大量含真实工具报错的轨迹被标为 `unsure`，因此筛选训练数据时不能只看 `outcome`；详细设计与下钻方法见 [QUALITY_FUNNEL.md](QUALITY_FUNNEL.md)。
 
 ## 可视化仪表盘（GitHub Pages）
 
@@ -87,6 +95,7 @@
 | [深度仪表盘](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/deep_dashboard.html) | **可交互漏斗**：开关 8 条规则、调 `max_tok`、漏斗/瀑布切换、15 细桶、样本浏览器 |
 | [关系与工作流](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/relation_dashboard.html) | 框架 → 难度 → 结果 → 漏斗桑基流转、9×9 工具转移矩阵、motif、模型画像 |
 | [健康度与失效诊断](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/health_dashboard.html) | 错误归因、恢复能力、上下文膨胀曲线、效率前沿、诊断案例时间线 |
+| [学科科研 · 前沿工程专题](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/domain_dashboard.html) | 高置信学科/前沿工程/生产环境专题扫描与候选样本下钻（含 gek silicon 芯片 EDA 富矿） |
 | [难度分层概览](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/difficulty_dashboard.html) | L1–L5 分层、复合难度分 D、主题与工具类别分布 |
 | [全量语料分析报告](https://islinxu.github.io/commontraces-sft-pipeline/dashboards/commontraces_分析报告.html) | 早期语料归纳总结（历史快照） |
 
@@ -94,24 +103,28 @@
 
 ```text
 本地 09:00 自动化
-  └─ commontraces/pipeline.sh（13GB traces 增量同步 → 漏斗 → 规范化 → 重建 Parquet）
-       └─ commontraces-sft-pipeline/publish.py（同步代码、data/ 产物与 docs/ 漏斗门户+仪表盘，有变化才 commit & push）
-            ├─ GitHub Pages（main/docs）：漏斗门户与 5 套交互仪表盘自动更新
-            └─ GitHub Actions: publish-dataset.yml
-                 ├─ unittest + src.verify（schema / tool_call 配对 / 切分无重叠）+ Pages 产物校验
-                 └─ scripts/publish_hf.py（比对远端 manifest 幂等上传，动态更新数据卡）
-                      └─ gatilin/commontraces-sft-parquet
+  └─ commontraces/pipeline.sh（14GB traces 增量同步 → 漏斗 → 6 套可视化 → 规范化 → 重建 Parquet）
+       ├─ commontraces-sft-pipeline/publish.py（同步代码、data/ 产物与 docs/ 门户+仪表盘，有变化才 commit & push）
+       │    ├─ GitHub Pages（main/docs）：漏斗门户与 6 套交互仪表盘自动更新
+       │    └─ GitHub Actions: publish-dataset.yml
+       │         ├─ unittest + src.verify（schema / tool_call 配对 / 切分无重叠）+ Pages 产物校验
+       │         └─ scripts/publish_hf.py（比对远端 manifest 幂等上传，动态更新数据卡）
+       │              └─ gatilin/commontraces-sft-parquet（清洗后 SFT Parquet）
+       ├─ scripts/mirror_raw_hf.py（按大小比对远端清单，分批 create_commit 增量上传原始 traces）
+       │    └─ gatilin/commontraces-raw-mirror（index.jsonl + traces/*.jsonl + 同步状态）
+       └─ publish.py（把 RAW_MIRROR.json 状态推回 GitHub）
 
-GitHub Actions: upstream-watch.yml（每日 10:00）
-  └─ 轻量拉取上游 index.jsonl，与 data/LAST_SYNC.json 比对并在 Actions Summary 报告
+GitHub Actions 定时哨兵
+  ├─ upstream-watch.yml（每日 10:00）：轻量拉取上游 index.jsonl，与 LAST_SYNC.json 比对
+  └─ sync-health.yml（每日 10:15）：核对本地同步新鲜度、HF 原始镜像索引一致性与镜像状态
 ```
 
-全量原始 traces 约 13 GB，不适合每天在 GitHub Actions 里重复下载，因此增量同步留在本地；GitHub Actions 承担产物校验、幂等发布、定时兜底与上游哨兵。
+GitHub 仓库不适合存放 14 GB / 1.9 万个原始 trace 文件（软上限 1 GB、单文件 100 MB），因此采用三层分工：**GitHub** 保存工作流代码、状态与 Pages，**HF 原始镜像**保存每日拉取的全量 traces，**HF SFT 数据集**保存清洗后 Parquet。首次全量镜像上传后，每日仅增量传输新增/变更文件（通常几十个），原始拉取与重建仍留在本地执行，云端负责校验、发布与健康哨兵。
 
 ### 配置
 
-- GitHub Actions Secret：`HF_TOKEN`（具备 `gatilin/commontraces-sft-parquet` 写权限的 Hugging Face token）。
-- 本地发布器使用本机已登录的 `git` 与 `huggingface_hub` 凭证。
+- GitHub Actions Secret：`HF_TOKEN`（具备 `gatilin/commontraces-sft-parquet` 与 `gatilin/commontraces-raw-mirror` 写权限的 Hugging Face token）。
+- 本地发布器使用本机已登录的 `git` 与 `huggingface_hub` 凭证（`HF_XET_HIGH_PERFORMANCE=1` 加速上传）。
 
 ### 手动触发
 
@@ -120,10 +133,15 @@ GitHub Actions: upstream-watch.yml（每日 10:00）
 python3 publish.py
 python3 publish.py --dry-run            # 预览变更文件
 
-# Actions 失败时本地兜底直传 Hugging Face
+# Actions 失败时本地兜底直传清洗后 Parquet
 python3 publish.py --push-hf
 
-# 或在 GitHub 网页 Actions → "Publish dataset to Hugging Face" → Run workflow
+# 单独增量镜像原始 traces（可先 dry-run 预览变更）
+python3 scripts/mirror_raw_hf.py --dry-run
+python3 scripts/mirror_raw_hf.py --batch-size 100 --threads 12
+python3 scripts/mirror_raw_hf.py --prune        # 同时清理上游已下架的 traces
+
+# 或在 GitHub 网页 Actions → "Publish dataset to Hugging Face" / "Daily sync health" → Run workflow
 ```
 
 ## 从零复现
@@ -146,7 +164,7 @@ python3 -m src.verify
 python3 -m unittest discover -s tests -v
 ```
 
-每日定时刷新可直接调用 `pipeline/pipeline.sh`；若希望同步重建 Parquet，在其末尾追加 `python3 ../sft-parquet/src.cli`，随后运行 `python3 publish.py` 推送全部更新。
+每日定时刷新可直接调用 `pipeline/pipeline.sh`，它会自动完成增量同步、全量重建、Parquet 构建、`publish.py` 推送 GitHub、原始 traces 镜像到 HF，以及把镜像状态推回 GitHub。
 
 ## 流程概览
 
@@ -155,7 +173,7 @@ index.jsonl + traces/*.jsonl
    │  sync.py（按 bytes 校验增量同步）
    ▼
 quality_rules.py（漏斗单一口径：去节选/批量模板/合成/unsure、零工具、超长、L1 残片）
-   ├─► 难度分层 L1–L5 + 4 套交互式诊断仪表盘
+   ├─► 难度分层 L1–L5 + 6 套交互式诊断仪表盘（含学科专题）
    ├─► export_clean.py → clean_subset/
    └─► normalize.py → normalized/sft.jsonl
                           │
@@ -168,4 +186,4 @@ quality_rules.py（漏斗单一口径：去节选/批量模板/合成/unsure、�
 
 ## 同步本地改动
 
-在工作区根目录执行 `python3 commontraces-sft-pipeline/publish.py`，即可刷新代码、Parquet 产物、漏斗门户与 5 套仪表盘并推送到本仓库（自动排除 13GB traces、JSONL 与大型中间数据）。仅同步代码不提交时执行 `./commontraces-sft-pipeline/sync_repo.sh`。
+在工作区根目录执行 `python3 commontraces-sft-pipeline/publish.py`，即可刷新代码、Parquet 产物、漏斗门户与 6 套仪表盘并推送到本仓库（自动排除 14GB traces、JSONL 与大型中间数据）；随后执行 `python3 commontraces-sft-pipeline/scripts/mirror_raw_hf.py` 增量镜像原始数据。仅同步代码不提交时执行 `./commontraces-sft-pipeline/sync_repo.sh`。

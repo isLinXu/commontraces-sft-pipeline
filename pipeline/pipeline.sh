@@ -25,6 +25,8 @@ run python3 relation_data.py
 run python3 relation_viz.py
 run python3 health_data.py
 run python3 health_viz.py
+run python3 domain_scan.py
+run python3 domain_viz.py
 run python3 export_clean.py
 run python3 normalize.py
 run python3 slice_l3.py
@@ -34,5 +36,13 @@ if [ -d ../commontraces-sft-parquet ]; then
 fi
 if [ -f ../commontraces-sft-pipeline/publish.py ]; then
   run python3 ../commontraces-sft-pipeline/publish.py
+fi
+# 将每日拉取的原始 traces 增量镜像到 Hugging Face，随后把镜像状态推送回 GitHub
+if [ -f ../commontraces-sft-pipeline/scripts/mirror_raw_hf.py ]; then
+  run python3 ../commontraces-sft-pipeline/scripts/mirror_raw_hf.py --batch-size 100 --threads 12 \
+    || echo "[$(date '+%Y-%m-%d %H:%M:%S')] WARN raw mirror failed, see RAW_MIRROR.json" | tee -a "$LOG"
+  if [ -f ../commontraces-sft-pipeline/publish.py ]; then
+    run python3 ../commontraces-sft-pipeline/publish.py
+  fi
 fi
 echo "=== $(date '+%Y-%m-%d %H:%M:%S') pipeline done ===" | tee -a "$LOG"

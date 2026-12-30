@@ -1,7 +1,7 @@
 {
-  "synced_at": "2026-12-30T10:25:11+08:00",
-  "index_rows": 18799,
-  "index_sha256": "b16425863a6427a2994cf753faf571ba95a7a53e90f29c0b5cc29dbfa5ced588",
+  "synced_at": "2026-12-30T15:38:38+08:00",
+  "index_rows": 18973,
+  "index_sha256": "cdefa4c22aa475c733a50cf07b534a54033daa056b44c7ac0546721f09944663",
   "local_traces": 18799,
   "funnel_passed": 2178,
   "sft_rows": 2178,

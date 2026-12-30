@@ -22,6 +22,8 @@ DASHBOARDS = [
      "框架 → 难度 → 结果 → 漏斗桑基流转、9×9 工具转移矩阵、2/3-gram motif、模型画像", ""),
     ("health_dashboard.html", "健康度与失效诊断",
      "错误归因、恢复能力、上下文膨胀曲线、效率前沿散点、诊断案例时间线", ""),
+    ("domain_dashboard.html", "学科科研 · 前沿工程专题",
+     "高置信学科/前沿工程/生产环境专题扫描、漏斗通过与剔除候选样本下钻（含 gek silicon 芯片 EDA 富矿）", "专题挖掘"),
     ("difficulty_dashboard.html", "难度分层概览",
      "L1–L5 难度分层、复合难度分 D、主题与工具类别分布", ""),
     ("commontraces_分析报告.html", "全量语料分析报告",
@@ -268,7 +270,7 @@ footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:
   由 GitHub Actions 随每日增量同步自动更新 ·
   代码与流水线：<a href="https://github.com/isLinXu/commontraces-sft-pipeline">isLinXu/commontraces-sft-pipeline</a> ·
   漏斗设计说明：<a href="https://github.com/isLinXu/commontraces-sft-pipeline/blob/main/QUALITY_FUNNEL.md">QUALITY_FUNNEL.md</a> ·
-  结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a>
+  结构化数据：<a href="data/funnel.json">funnel.json</a> / <a href="data/quality_rules.json">quality_rules.json</a> / <a href="data/domain_scan.json">domain_scan.json</a>
 </footer>
 </div>
 </body>
@@ -293,6 +295,11 @@ def main():
     with open(os.path.join(args.docs, "data", "quality_rules.json"), "w", encoding="utf-8") as f:
         json.dump({"rules": rules, "single_source": "pipeline/quality_rules.py"}, f, ensure_ascii=False, indent=2)
         f.write("\n")
+    domain_src = os.path.join(ct, "domain_scan.json")
+    if os.path.isfile(domain_src):
+        with open(domain_src, "rb") as fi, open(os.path.join(args.docs, "data", "domain_scan.json"), "wb") as fo:
+            for chunk in iter(lambda: fi.read(1 << 20), b""):
+                fo.write(chunk)
     built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open(os.path.join(args.docs, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_html(data, built_at))

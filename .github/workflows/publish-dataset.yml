@@ -51,7 +51,8 @@ jobs:
           test -s docs/index.html
           test -s docs/data/funnel.json
           test -s docs/data/quality_rules.json
-          test "$(ls docs/dashboards/*.html | wc -l)" -ge 5
+          test -s docs/data/domain_scan.json
+          test "$(ls docs/dashboards/*.html | wc -l)" -ge 6
 
       - name: Publish dataset & card to Hugging Face
         env:
