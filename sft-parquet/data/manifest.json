@@ -1,7 +1,7 @@
 {
-  "generated": 1798597507,
+  "generated": 1798683049,
   "input": "../commontraces/normalized/sft.jsonl",
-  "input_sha256": "a86f92a17e294bbc4cb00d3eab4ed8fb509a1e0ea148893518b6f7cf42fe4fc1",
+  "input_sha256": "ba7a549e353248f1e7c8350f56a0c52d20e8f866e1de1e775cdce00dc1fadd3a",
   "config": {
     "input": {
       "sft_jsonl": "../commontraces/normalized/sft.jsonl"
@@ -49,38 +49,38 @@
     "source_url": "string"
   },
   "counts": {
-    "input": 2178,
-    "kept": 1509,
-    "train": 1433,
-    "validation": 76,
+    "input": 2218,
+    "kept": 1519,
+    "train": 1442,
+    "validation": 77,
     "filtered": {
-      "over_max_seq_len": 669
+      "over_max_seq_len": 699
     }
   },
   "tokens": {
     "mode": "chars/4",
     "max_seq_len": 32768,
-    "p50": 19357,
-    "p90": 67172,
-    "p99": 122190,
+    "p50": 19667,
+    "p90": 67189,
+    "p99": 121354,
     "max": 693041,
-    "kept_total": 18922981,
-    "train_total": 18025933,
-    "validation_total": 897048
+    "kept_total": 19097916,
+    "train_total": 18129872,
+    "validation_total": 968044
   },
   "files": {
     "train": {
       "path": "train.parquet",
-      "rows": 1433,
-      "bytes": 23989429,
-      "sha256": "f0b6f174962cb8644b91886220e335af6e6ec0a55f33255824529b31cbdc484f"
+      "rows": 1442,
+      "bytes": 24214969,
+      "sha256": "0ac55966521571f66fc3e8fd9a406eb4905369345c5f2558f1828d72e8ae8aeb"
     },
     "validation": {
       "path": "validation.parquet",
-      "rows": 76,
-      "bytes": 1199905,
-      "sha256": "3f4767d9bf5659479d917b83f914bcb9ef89bdea0689f59b5e7f4ef4b082ca4c"
+      "rows": 77,
+      "bytes": 1293070,
+      "sha256": "5b5fcd55538e5968d4cec384f447487c0c06ad00b175c665976e1fe44544e3dd"
     }
   },
-  "elapsed_sec": 20.17
+  "elapsed_sec": 3.85
 }

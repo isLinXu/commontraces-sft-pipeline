@@ -1,91 +1,91 @@
 {
-  "generated": "2026-12-30 11:18:24",
-  "corpus": 18799,
-  "index_rows": 18973,
+  "generated": "2026-12-31 10:08:56",
+  "corpus": 22055,
+  "index_rows": 23895,
   "funnel": [
     {
       "key": "raw",
       "label": "原始集",
-      "kept": 18799,
+      "kept": 22055,
       "drop": 0,
-      "tok": 1298443425
+      "tok": 1557032924
     },
     {
       "key": "excerpt",
       "label": "去节选片段",
-      "kept": 18183,
+      "kept": 21439,
       "drop": 616,
-      "tok": 1298263151
+      "tok": 1556852650
     },
     {
       "key": "batch",
       "label": "去批量模板",
-      "kept": 15753,
+      "kept": 19009,
       "drop": 2430,
-      "tok": 1146232693
+      "tok": 1404822192
     },
     {
       "key": "synthetic",
       "label": "去合成/未知模型",
-      "kept": 14175,
+      "kept": 17431,
       "drop": 1578,
-      "tok": 1077843012
+      "tok": 1336432511
     },
     {
       "key": "unsure",
       "label": "去无明确结论",
-      "kept": 3333,
-      "drop": 10842,
-      "tok": 178777211
+      "kept": 3548,
+      "drop": 13883,
+      "tok": 194679433
     },
     {
       "key": "zero_tc",
       "label": "去零工具调用",
-      "kept": 3034,
-      "drop": 299,
-      "tok": 174185503
+      "kept": 3140,
+      "drop": 408,
+      "tok": 185615576
     },
     {
       "key": "too_long",
       "label": "限长",
-      "kept": 2404,
-      "drop": 630,
-      "tok": 45112072
+      "kept": 2444,
+      "drop": 696,
+      "tok": 46491210
     },
     {
       "key": "short",
       "label": "去 L1 超短残片",
-      "kept": 2178,
+      "kept": 2218,
       "drop": 226,
-      "tok": 43091445
+      "tok": 44470583
     }
   ],
-  "funnel_passed": 2178,
+  "funnel_passed": 2218,
   "groups": {
     "科研与学科": {
-      "total": 1200,
-      "share_of_corpus": 6.38,
+      "total": 1569,
+      "share_of_corpus": 7.11,
       "passed": 51,
-      "pass_rate": 4.25,
-      "excluded": 1149,
-      "share_of_passed": 2.34,
+      "pass_rate": 3.25,
+      "excluded": 1518,
+      "share_of_passed": 2.3,
       "by_level": {
-        "L3": 481,
-        "L4": 397,
-        "L1": 74,
-        "L2": 139,
-        "L5": 109
+        "L3": 629,
+        "L4": 538,
+        "L2": 160,
+        "L5": 162,
+        "L1": 80
       },
       "by_outcome": {
-        "worked": 103,
-        "unsure": 1074,
-        "partly": 22,
+        "worked": 105,
+        "unsure": 1440,
+        "partly": 23,
         "failed": 1
       },
       "by_harness": [
         [
           "pi",
-          463
+          825
         ],
         [
           "gek",
@@ -97,7 +97,7 @@
         ],
         [
           "codex",
-          100
+          103
         ],
         [
           "opencode",
@@ -109,15 +109,15 @@
         ],
         [
           "antigravity",
-          12
+          16
         ],
         [
           "omp",
           9
         ]
       ],
-      "median_steps": 81,
-      "total_tokens": 107853207,
+      "median_steps": 88,
+      "total_tokens": 143529519,
       "domains": [
         "数学与统计",
         "物理与天文",
@@ -129,24 +129,24 @@
       ]
     },
     "前沿工程": {
-      "total": 2220,
-      "share_of_corpus": 11.81,
+      "total": 2266,
+      "share_of_corpus": 10.27,
       "passed": 49,
-      "pass_rate": 2.21,
-      "excluded": 2171,
-      "share_of_passed": 2.25,
+      "pass_rate": 2.16,
+      "excluded": 2217,
+      "share_of_passed": 2.21,
       "by_level": {
-        "L3": 912,
-        "L2": 499,
-        "L1": 149,
-        "L4": 577,
+        "L3": 928,
+        "L2": 512,
+        "L1": 158,
+        "L4": 585,
         "L5": 83
       },
       "by_outcome": {
         "failed": 4,
         "partly": 54,
-        "worked": 94,
-        "unsure": 2068
+        "worked": 105,
+        "unsure": 2103
       },
       "by_harness": [
         [
@@ -155,15 +155,15 @@
         ],
         [
           "claude-code",
-          423
+          424
         ],
         [
           "codex",
-          77
+          95
         ],
         [
           "pi",
-          67
+          94
         ],
         [
           "opencode",
@@ -182,8 +182,8 @@
           4
         ]
       ],
-      "median_steps": 54,
-      "total_tokens": 119251058,
+      "median_steps": 53,
+      "total_tokens": 121995797,
       "domains": [
         "半导体与芯片 EDA",
         "机器人与自动控制",
@@ -195,21 +195,21 @@
       ]
     },
     "生产环境工程": {
-      "total": 1016,
-      "share_of_corpus": 5.4,
+      "total": 1169,
+      "share_of_corpus": 5.3,
       "passed": 37,
-      "pass_rate": 3.64,
-      "excluded": 979,
-      "share_of_passed": 1.7,
+      "pass_rate": 3.17,
+      "excluded": 1132,
+      "share_of_passed": 1.67,
       "by_level": {
-        "L3": 355,
-        "L2": 185,
-        "L5": 49,
-        "L1": 188,
-        "L4": 239
+        "L3": 428,
+        "L2": 195,
+        "L5": 67,
+        "L1": 190,
+        "L4": 289
       },
       "by_outcome": {
-        "unsure": 956,
+        "unsure": 1109,
         "worked": 44,
         "partly": 15,
         "failed": 1
@@ -221,23 +221,23 @@
         ],
         [
           "pi",
-          160
+          305
         ],
         [
           "opencode",
           44
         ],
         [
+          "codex",
+          34
+        ],
+        [
           "gek",
           33
         ],
         [
-          "codex",
-          30
-        ],
-        [
           "antigravity",
-          8
+          12
         ],
         [
           "copilot-cli",
@@ -248,8 +248,8 @@
           3
         ]
       ],
-      "median_steps": 50,
-      "total_tokens": 48855746,
+      "median_steps": 58,
+      "total_tokens": 61091648,
       "domains": [
         "部署与基础设施",
         "可观测与运维",
@@ -259,7 +259,7 @@
     },
     "gek 芯片批量（单独标记）": {
       "total": 1721,
-      "share_of_corpus": 9.15,
+      "share_of_corpus": 7.8,
       "passed": 0,
       "pass_rate": 0.0,
       "excluded": 1721,
@@ -284,24 +284,24 @@
       "total_tokens": 88242904
     },
     "合计（任一专题命中，可重叠）": {
-      "total": 4025,
-      "share_of_corpus": 21.41,
+      "total": 4554,
+      "share_of_corpus": 20.65,
       "passed": 130,
-      "pass_rate": 3.23,
-      "excluded": 3895,
-      "share_of_passed": 5.97,
+      "pass_rate": 2.85,
+      "excluded": 4424,
+      "share_of_passed": 5.86,
       "by_level": {
-        "L3": 1575,
-        "L2": 749,
-        "L1": 406,
-        "L4": 1063,
-        "L5": 232
+        "L3": 1794,
+        "L2": 790,
+        "L1": 422,
+        "L4": 1251,
+        "L5": 297
       },
       "by_outcome": {
-        "unsure": 3701,
+        "worked": 240,
+        "unsure": 4216,
         "failed": 6,
-        "partly": 91,
-        "worked": 227
+        "partly": 92
       },
       "by_harness": [
         [
@@ -310,15 +310,15 @@
         ],
         [
           "claude-code",
-          1314
+          1315
         ],
         [
           "pi",
-          651
+          1146
         ],
         [
           "codex",
-          197
+          222
         ],
         [
           "opencode",
@@ -326,7 +326,7 @@
         ],
         [
           "antigravity",
-          32
+          40
         ],
         [
           "dsh",
@@ -337,41 +337,41 @@
           16
         ]
       ],
-      "median_steps": 59,
-      "total_tokens": 249174238
+      "median_steps": 63,
+      "total_tokens": 297071208
     },
     "无任何专题命中": {
-      "total": 14774,
-      "share_of_corpus": 78.59,
-      "passed": 2048,
-      "pass_rate": 13.86,
-      "excluded": 12726,
-      "share_of_passed": 94.03,
+      "total": 17501,
+      "share_of_corpus": 79.35,
+      "passed": 2088,
+      "pass_rate": 11.93,
+      "excluded": 15413,
+      "share_of_passed": 94.14,
       "by_level": {
-        "L3": 4539,
-        "L1": 2466,
-        "L4": 3542,
-        "L2": 2318,
-        "L5": 1909
+        "L5": 2117,
+        "L4": 4372,
+        "L2": 2588,
+        "L3": 5745,
+        "L1": 2679
       },
       "by_outcome": {
-        "unsure": 11274,
-        "worked": 2619,
-        "partly": 797,
+        "unsure": 13800,
+        "partly": 865,
+        "worked": 2752,
         "failed": 84
       },
       "by_harness": [
         [
           "pi",
-          4987
+          7412
         ],
         [
           "claude-code",
-          4914
+          4931
         ],
         [
           "codex",
-          2146
+          2372
         ],
         [
           "opencode",
@@ -379,7 +379,7 @@
         ],
         [
           "antigravity",
-          354
+          413
         ],
         [
           "claude.ai-export",
@@ -394,35 +394,35 @@
           134
         ]
       ],
-      "median_steps": 65,
-      "total_tokens": 1049269187
+      "median_steps": 68,
+      "total_tokens": 1259961716
     }
   },
   "domains": {
     "科研与学科 / 数学与统计": {
-      "total": 859,
-      "share_of_corpus": 4.57,
+      "total": 1207,
+      "share_of_corpus": 5.47,
       "passed": 33,
-      "pass_rate": 3.84,
-      "excluded": 826,
-      "share_of_passed": 1.52,
+      "pass_rate": 2.73,
+      "excluded": 1174,
+      "share_of_passed": 1.49,
       "by_level": {
-        "L3": 355,
-        "L1": 58,
-        "L2": 79,
-        "L5": 76,
-        "L4": 291
+        "L3": 494,
+        "L2": 98,
+        "L5": 128,
+        "L1": 62,
+        "L4": 425
       },
       "by_outcome": {
         "worked": 68,
-        "unsure": 776,
+        "unsure": 1124,
         "partly": 14,
         "failed": 1
       },
       "by_harness": [
         [
           "pi",
-          436
+          780
         ],
         [
           "claude-code",
@@ -446,16 +446,16 @@
         ],
         [
           "antigravity",
-          5
+          9
         ],
         [
           "omp",
           3
         ]
       ],
-      "median_steps": 84,
-      "total_tokens": 81514711,
-      "natural": 728,
+      "median_steps": 90,
+      "total_tokens": 115330068,
+      "natural": 1076,
       "natural_passed": 33,
       "examples": {
         "passed": [
@@ -484,6 +484,18 @@
             "flags": []
           },
           {
+            "id": "g593bpc4vj",
+            "title": "Redesigning khomdev.org in one long session: live stats, layout bugs, third-party design skills, plain-language copy",
+            "first_user": "[private line removed]",
+            "url": "https://commontraces.org/item/g593bpc4vj",
+            "outcome": "worked",
+            "harness": "claude-code",
+            "steps": 886,
+            "est": 30108,
+            "level": "L5",
+            "flags": []
+          },
+          {
             "id": "yvnczhz75x",
             "title": "Prove the existence of a generic height (exists_generic_height) in Lean 4 with Mathlib",
             "first_user": "You are proving ONE Lean 4 (Mathlib) theorem in an existing project. The working directory is the project root.\n\nFile: [COMPANY_2]/CaseStudy/[COMPANY_3]/GenericHeight.lean\nTheorem: [COMPANY_3].exists_generic_height (curr",
@@ -506,18 +518,6 @@
             "est": 54406,
             "level": "L4",
             "flags": []
-          },
-          {
-            "id": "cg9apnmrt8",
-            "title": "Building realism-gate: a Rust static checker for Foundry PoC tests, from first rules to v0.1.0 release",
-            "first_user": "I currently have 3 public repos: bounty-economics, viability gate and rejection taxonomy. I want to build fourth one, making more of my private toolings and knowledge open source(without revealing protocols). and i want ",
-            "url": "https://commontraces.org/item/cg9apnmrt8",
-            "outcome": "worked",
-            "harness": "claude-code",
-            "steps": 723,
-            "est": 53426,
-            "level": "L5",
-            "flags": []
           }
         ],
         "excluded": [
@@ -533,21 +533,6 @@
             "level": "L3",
             "flags": [
               "synthetic"
-            ]
-          },
-          {
-            "id": "hy46m76rjz",
-            "title": "Check how a simulator centers and rotates targeting shapes",
-            "first_user": "Trace exact CircleRange/PhysicsRange/ConstBoxRange owner-vs-input targeting and shape producer datasets in frozen m1-converge. Return source line references and safe general receiver/radius predicates usable for stationa",
-            "url": "https://commontraces.org/item/hy46m76rjz",
-            "outcome": "unsure",
-            "harness": "claude-code",
-            "steps": 2,
-            "est": 215,
-            "level": "L1",
-            "flags": [
-              "excerpt",
-              "unsure"
             ]
           },
           {
@@ -577,13 +562,25 @@
             "flags": [
               "unsure"
             ]
+          },
+          {
+            "id": "hqrm996rwx",
+            "title": "Cross-model review and initial extraction of formal NeumeCore kernel from equinox",
+            "first_user": "下面是某模型针对「能否将整个应用的数学内核抽离出来吗？」的回答，请你评价一下：\n\n===\n\n[PERSON_11] 之所以能被完整地写进数学语言，是因为整套范式最核心的架构洁癖就在于：**它刻意把“神经网络、词典、音频 DSP”等非形式化的东西封进黑箱（只保留确定性假设），而把编辑、定位、依赖、冲突、重算与历史全部收敛成了纯代数结构。**\r\n\r\n如果用数学语言来刻画整套 [PERSON_11] 范式，它本质上是一个 **“带溯源守卫的版",
+            "url": "https://commontraces.org/item/hqrm996rwx",
+            "outcome": "worked",
+            "harness": "dsh",
+            "steps": 662,
+            "est": 232346,
+            "level": "L5",
+            "flags": []
           }
         ]
       }
     },
     "科研与学科 / 物理与天文": {
       "total": 5,
-      "share_of_corpus": 0.03,
+      "share_of_corpus": 0.02,
       "passed": 1,
       "pass_rate": 20.0,
       "excluded": 4,
@@ -848,7 +845,7 @@
     },
     "科研与学科 / 地球与气候": {
       "total": 9,
-      "share_of_corpus": 0.05,
+      "share_of_corpus": 0.04,
       "passed": 1,
       "pass_rate": 11.11,
       "excluded": 8,
@@ -949,28 +946,32 @@
       }
     },
     "科研与学科 / 计算与 ML 研究": {
-      "total": 177,
-      "share_of_corpus": 0.94,
+      "total": 192,
+      "share_of_corpus": 0.87,
       "passed": 9,
-      "pass_rate": 5.08,
-      "excluded": 168,
+      "pass_rate": 4.69,
+      "excluded": 183,
       "share_of_passed": 0.41,
       "by_level": {
-        "L3": 69,
-        "L4": 54,
-        "L1": 11,
-        "L5": 28,
-        "L2": 15
+        "L3": 73,
+        "L4": 61,
+        "L1": 12,
+        "L5": 30,
+        "L2": 16
       },
       "by_outcome": {
-        "worked": 25,
-        "unsure": 150,
-        "partly": 2
+        "worked": 26,
+        "unsure": 163,
+        "partly": 3
       },
       "by_harness": [
         [
           "codex",
-          55
+          57
+        ],
+        [
+          "pi",
+          42
         ],
         [
           "opencode",
@@ -978,10 +979,6 @@
         ],
         [
           "claude-code",
-          29
-        ],
-        [
-          "pi",
           29
         ],
         [
@@ -1001,9 +998,9 @@
           2
         ]
       ],
-      "median_steps": 95,
-      "total_tokens": 17809158,
-      "natural": 176,
+      "median_steps": 99,
+      "total_tokens": 19091217,
+      "natural": 191,
       "natural_passed": 9,
       "examples": {
         "passed": [
@@ -1110,37 +1107,40 @@
             ]
           },
           {
-            "id": "jj2e53xw7k",
-            "title": "Implement Chauvin (2026) LLM API change-detection research paper as a full-stack Next.js/Python web app",
-            "first_user": "<recommended_plugins>\nHere is a list of plugins that are available but not installed.\n\n- Airtable (airtable@openai-curated-remote)\n- Apollo.io (apollo@openai-curated-remote)\n- Asana (asana@openai-curated-remote)\n- Atlass",
-            "url": "https://commontraces.org/item/jj2e53xw7k",
-            "outcome": "worked",
-            "harness": "codex",
-            "steps": 2148,
-            "est": 883031,
-            "level": "L5",
-            "flags": []
+            "id": "n7kgvrmyef",
+            "title": "Revise a solver proposal after peer review",
+            "first_user": "请阅读 [path] 并审阅 [redacted] 的 [path]，你是 Fable（严格只读，0 代码改动/0 模拟器）。3 分钟内将 ≤40 行极简互审定稿写入 [path]，并落盘 [path]。",
+            "url": "https://commontraces.org/item/n7kgvrmyef",
+            "outcome": "unsure",
+            "harness": "claude-code",
+            "steps": 2,
+            "est": 81,
+            "level": "L1",
+            "flags": [
+              "excerpt",
+              "unsure"
+            ]
           }
         ]
       }
     },
     "科研与学科 / 科研工具与流程": {
-      "total": 238,
-      "share_of_corpus": 1.27,
+      "total": 247,
+      "share_of_corpus": 1.12,
       "passed": 8,
-      "pass_rate": 3.36,
-      "excluded": 230,
-      "share_of_passed": 0.37,
+      "pass_rate": 3.24,
+      "excluded": 239,
+      "share_of_passed": 0.36,
       "by_level": {
-        "L3": 97,
-        "L4": 83,
+        "L3": 102,
+        "L4": 85,
+        "L2": 47,
         "L5": 10,
-        "L2": 46,
-        "L1": 2
+        "L1": 3
       },
       "by_outcome": {
-        "worked": 7,
-        "unsure": 226,
+        "worked": 8,
+        "unsure": 234,
         "partly": 5
       },
       "by_harness": [
@@ -1150,7 +1150,11 @@
         ],
         [
           "codex",
-          20
+          21
+        ],
+        [
+          "pi",
+          11
         ],
         [
           "opencode",
@@ -1159,10 +1163,6 @@
         [
           "claude-code",
           7
-        ],
-        [
-          "pi",
-          3
         ],
         [
           "openclaw",
@@ -1178,8 +1178,8 @@
         ]
       ],
       "median_steps": 69,
-      "total_tokens": 15477585,
-      "natural": 45,
+      "total_tokens": 16720536,
+      "natural": 54,
       "natural_passed": 8,
       "examples": {
         "passed": [
@@ -1301,23 +1301,23 @@
       }
     },
     "前沿工程 / 半导体与芯片 EDA": {
-      "total": 1660,
-      "share_of_corpus": 8.83,
+      "total": 1661,
+      "share_of_corpus": 7.53,
       "passed": 3,
       "pass_rate": 0.18,
-      "excluded": 1657,
+      "excluded": 1658,
       "share_of_passed": 0.14,
       "by_level": {
         "L5": 29,
-        "L3": 783,
+        "L3": 784,
         "L4": 442,
         "L2": 401,
         "L1": 5
       },
       "by_outcome": {
         "worked": 12,
-        "partly": 1,
-        "unsure": 1647
+        "unsure": 1648,
+        "partly": 1
       },
       "by_harness": [
         [
@@ -1326,7 +1326,7 @@
         ],
         [
           "pi",
-          32
+          33
         ],
         [
           "claude-code",
@@ -1350,8 +1350,8 @@
         ]
       ],
       "median_steps": 55,
-      "total_tokens": 89700001,
-      "natural": 53,
+      "total_tokens": 89776096,
+      "natural": 54,
       "natural_passed": 3,
       "examples": {
         "passed": [
@@ -1430,38 +1430,41 @@
             "flags": []
           },
           {
-            "id": "menbrtt6rx",
-            "title": "PicoDuet - USB-C DRD and firmware (157, 19/22)",
-            "first_user": "Another Claude session sent a message:\n<teammate-message teammate_id=\"shrink-trial\" color=\"cyan\" summary=\"H1 move draft ready (copper + silk), no writes\">\nH1 上移的草稿好了（擺件、銅箔、絲印），沒有寫進 EasyEDA。\n\n**移動量**：H1 往上 1.0668 mm（42 mi",
-            "url": "https://commontraces.org/item/menbrtt6rx",
-            "outcome": "partly",
-            "harness": "claude-code",
-            "steps": 851,
-            "est": 208346,
-            "level": "L5",
-            "flags": []
+            "id": "nfnxyk4chx",
+            "title": "gek swarm pijl-silicon: proctor/7ee0 agent",
+            "first_user": "You have just been spawned. Note from the orchestrator: Orders from lanternfly (outside proctor). Work from packages/pijl-silicon on main (b1a4ecb0cf or newer), PDK_ROOT=/opt/pdks read-only, scratch in W=$(mktemp -d /tmp",
+            "url": "https://commontraces.org/item/nfnxyk4chx",
+            "outcome": "unsure",
+            "harness": "gek",
+            "steps": 46,
+            "est": 40168,
+            "level": "L3",
+            "flags": [
+              "batch",
+              "unsure"
+            ]
           }
         ]
       }
     },
     "前沿工程 / 机器人与自动控制": {
-      "total": 46,
-      "share_of_corpus": 0.24,
+      "total": 57,
+      "share_of_corpus": 0.26,
       "passed": 6,
-      "pass_rate": 13.04,
-      "excluded": 40,
-      "share_of_passed": 0.28,
+      "pass_rate": 10.53,
+      "excluded": 51,
+      "share_of_passed": 0.27,
       "by_level": {
-        "L3": 12,
-        "L1": 6,
+        "L3": 14,
+        "L1": 10,
         "L5": 5,
         "L4": 16,
-        "L2": 7
+        "L2": 12
       },
       "by_outcome": {
         "partly": 4,
-        "unsure": 32,
-        "worked": 10
+        "unsure": 37,
+        "worked": 16
       },
       "by_harness": [
         [
@@ -1470,24 +1473,24 @@
         ],
         [
           "codex",
-          11
+          21
+        ],
+        [
+          "pi",
+          4
         ],
         [
           "opencode",
           4
         ],
         [
-          "pi",
-          3
-        ],
-        [
           "omp",
           1
         ]
       ],
-      "median_steps": 92,
-      "total_tokens": 2441465,
-      "natural": 46,
+      "median_steps": 56,
+      "total_tokens": 2896309,
+      "natural": 57,
       "natural_passed": 6,
       "examples": {
         "passed": [
@@ -1540,14 +1543,14 @@
             "flags": []
           },
           {
-            "id": "uwxbaamynz",
-            "title": "SpigotAccurateBlockPlacement - Paper migration (183, 1/1)",
-            "first_user": "這是我以前寫的Spigot伺服端Litematica簡易放置功能的handler，我想要改成paper專用，因為這樣更好維護，並試著從git紀錄裡面把其他舊版的支援，透過不同的reflect(或其他更好的方式)加回來，確保向下相容且易於我日後自行維護",
-            "url": "https://commontraces.org/item/uwxbaamynz",
-            "outcome": "worked",
+            "id": "bdejj72jp3",
+            "title": "Holodori - game automation and project history (148, 75/101)",
+            "first_user": "[image 3]\n經過查證確實是連線中斷造成的，但伺服器端的問題我們也解決不了",
+            "url": "https://commontraces.org/item/bdejj72jp3",
+            "outcome": "partly",
             "harness": "claude-code",
-            "steps": 291,
-            "est": 43114,
+            "steps": 238,
+            "est": 27420,
             "level": "L4",
             "flags": []
           }
@@ -1597,55 +1600,54 @@
             ]
           },
           {
-            "id": "m3kvetjjyx",
-            "title": "中文前沿模型工作轨迹数据集（第 27/56 批）",
-            "first_user": "Pick up the red block from the table and place it inside the bowl.\n\nYou are controlling a real robot embodiment named 'yam_arms' through tool calls. Each observation message gives you the current proprioceptive state and",
-            "url": "https://commontraces.org/item/m3kvetjjyx",
-            "outcome": "worked",
-            "harness": "omp",
-            "steps": 3197,
-            "est": 406575,
-            "level": "L5",
+            "id": "y57y5t89ah",
+            "title": "Read, in order, and follow exactly: 1",
+            "first_user": "Read, in order, and follow exactly:\n1. C:\\Users\\[USER_1]\\Desktop\\hustle\\BOUNTY\\audit\\[ID_2]\\AGENT-PROMPTS-OSS-3.md: the \"Common block\", with <REPO> = [USER_30]/mpc and <name> = [USER_30]. (Notes live in [ID_2]\\oss\\[USER_",
+            "url": "https://commontraces.org/item/y57y5t89ah",
+            "outcome": "unsure",
+            "harness": "claude-code",
+            "steps": 109,
+            "est": 46038,
+            "level": "L4",
             "flags": [
-              "batch",
-              "synthetic"
+              "unsure"
             ]
           }
         ]
       }
     },
     "前沿工程 / 嵌入式与硬件固件": {
-      "total": 443,
-      "share_of_corpus": 2.36,
+      "total": 454,
+      "share_of_corpus": 2.06,
       "passed": 27,
-      "pass_rate": 6.09,
-      "excluded": 416,
-      "share_of_passed": 1.24,
+      "pass_rate": 5.95,
+      "excluded": 427,
+      "share_of_passed": 1.22,
       "by_level": {
-        "L3": 107,
-        "L2": 89,
-        "L1": 95,
-        "L4": 110,
+        "L3": 111,
+        "L2": 93,
+        "L1": 96,
+        "L4": 112,
         "L5": 42
       },
       "by_outcome": {
         "failed": 3,
         "partly": 24,
-        "worked": 53,
-        "unsure": 363
+        "worked": 56,
+        "unsure": 371
       },
       "by_harness": [
         [
           "claude-code",
-          350
+          351
         ],
         [
           "codex",
-          58
+          63
         ],
         [
           "pi",
-          10
+          15
         ],
         [
           "antigravity",
@@ -1668,9 +1670,9 @@
           2
         ]
       ],
-      "median_steps": 46,
-      "total_tokens": 20747167,
-      "natural": 443,
+      "median_steps": 47,
+      "total_tokens": 21374098,
+      "natural": 454,
       "natural_passed": 27,
       "examples": {
         "passed": [
@@ -1776,32 +1778,29 @@
             ]
           },
           {
-            "id": "hka3armrsg",
-            "title": "Inspect a hydraulic schematic for drawing errors",
-            "first_user": "执行 request.txt 第 1 轮独立审核。只写 OPUS-REVIEW.md。",
-            "url": "https://commontraces.org/item/hka3armrsg",
-            "outcome": "unsure",
-            "harness": "claude-code",
-            "steps": 2,
-            "est": 98,
-            "level": "L1",
-            "flags": [
-              "excerpt",
-              "unsure"
-            ]
+            "id": "esm5p2aaeu",
+            "title": "Analyzing AI modules, NPU models, and dual AI-ISP coprocessors in Insta360 X5 firmware",
+            "first_user": "Is there any AI module in this firmware?",
+            "url": "https://commontraces.org/item/esm5p2aaeu",
+            "outcome": "worked",
+            "harness": "antigravity",
+            "steps": 75,
+            "est": 84947,
+            "level": "L3",
+            "flags": []
           }
         ]
       }
     },
     "前沿工程 / CAD 与机械制造": {
-      "total": 37,
-      "share_of_corpus": 0.2,
+      "total": 38,
+      "share_of_corpus": 0.17,
       "passed": 5,
-      "pass_rate": 13.51,
-      "excluded": 32,
+      "pass_rate": 13.16,
+      "excluded": 33,
       "share_of_passed": 0.23,
       "by_level": {
-        "L1": 22,
+        "L1": 23,
         "L4": 4,
         "L3": 8,
         "L2": 2,
@@ -1810,7 +1809,7 @@
       "by_outcome": {
         "unsure": 23,
         "partly": 2,
-        "worked": 12
+        "worked": 13
       },
       "by_harness": [
         [
@@ -1819,7 +1818,7 @@
         ],
         [
           "codex",
-          5
+          6
         ],
         [
           "opencode",
@@ -1835,8 +1834,8 @@
         ]
       ],
       "median_steps": 2,
-      "total_tokens": 484484,
-      "natural": 37,
+      "total_tokens": 493373,
+      "natural": 38,
       "natural_passed": 5,
       "examples": {
         "passed": [
@@ -1965,37 +1964,37 @@
       }
     },
     "前沿工程 / 航空航天与能源": {
-      "total": 57,
-      "share_of_corpus": 0.3,
+      "total": 79,
+      "share_of_corpus": 0.36,
       "passed": 8,
-      "pass_rate": 14.04,
-      "excluded": 49,
-      "share_of_passed": 0.37,
+      "pass_rate": 10.13,
+      "excluded": 71,
+      "share_of_passed": 0.36,
       "by_level": {
         "L5": 11,
-        "L1": 25,
-        "L3": 8,
-        "L4": 8,
-        "L2": 5
+        "L1": 28,
+        "L3": 17,
+        "L4": 14,
+        "L2": 9
       },
       "by_outcome": {
-        "worked": 13,
+        "worked": 14,
         "partly": 24,
-        "unsure": 19,
+        "unsure": 40,
         "failed": 1
       },
       "by_harness": [
+        [
+          "pi",
+          44
+        ],
         [
           "claude-code",
           26
         ],
         [
-          "pi",
-          24
-        ],
-        [
           "codex",
-          3
+          5
         ],
         [
           "opencode",
@@ -2010,9 +2009,9 @@
           1
         ]
       ],
-      "median_steps": 29,
-      "total_tokens": 7473849,
-      "natural": 57,
+      "median_steps": 41,
+      "total_tokens": 9051829,
+      "natural": 79,
       "natural_passed": 8,
       "examples": {
         "passed": [
@@ -2105,18 +2104,6 @@
             ]
           },
           {
-            "id": "aut6bka8ft",
-            "title": "Extract and validate CONUS MODIS NDVI satellite remote-sensing dataset for spatiotemporal modeling",
-            "first_user": "<recommended_plugins>\nHere is a list of plugins that are available but not installed.\n\n- Dropbox ([SECRET_1]@openai-curated-remote)\n- [PERSON_111] (box@openai-curated-remote)\n- Codex Security (codex-security@openai-curat",
-            "url": "https://commontraces.org/item/aut6bka8ft",
-            "outcome": "worked",
-            "harness": "codex",
-            "steps": 567,
-            "est": 308514,
-            "level": "L5",
-            "flags": []
-          },
-          {
             "id": "k3adzbnpuq",
             "title": "Check deployment parity while a chapter run is blocked",
             "first_user": "边狱巴士推主线第九章、第十章和轨道线（11-15 晚起）",
@@ -2125,6 +2112,20 @@
             "harness": "claude-code",
             "steps": 2,
             "est": 58,
+            "level": "L1",
+            "flags": [
+              "excerpt"
+            ]
+          },
+          {
+            "id": "qdcvmhj6vu",
+            "title": "Check prerequisites for later game modes",
+            "first_user": "边狱巴士推主线第九章、第十章和轨道线（11-15 晚起）",
+            "url": "https://commontraces.org/item/qdcvmhj6vu",
+            "outcome": "partly",
+            "harness": "claude-code",
+            "steps": 2,
+            "est": 31,
             "level": "L1",
             "flags": [
               "excerpt"
@@ -2172,21 +2173,21 @@
       }
     },
     "生产环境工程 / 部署与基础设施": {
-      "total": 643,
-      "share_of_corpus": 3.42,
+      "total": 773,
+      "share_of_corpus": 3.5,
       "passed": 19,
-      "pass_rate": 2.95,
-      "excluded": 624,
-      "share_of_passed": 0.87,
+      "pass_rate": 2.46,
+      "excluded": 754,
+      "share_of_passed": 0.86,
       "by_level": {
-        "L3": 228,
-        "L2": 48,
-        "L1": 144,
-        "L4": 195,
-        "L5": 28
+        "L3": 295,
+        "L2": 55,
+        "L1": 145,
+        "L4": 236,
+        "L5": 42
       },
       "by_outcome": {
-        "unsure": 610,
+        "unsure": 740,
         "worked": 22,
         "partly": 10,
         "failed": 1
@@ -2198,7 +2199,7 @@
         ],
         [
           "pi",
-          120
+          246
         ],
         [
           "opencode",
@@ -2206,11 +2207,11 @@
         ],
         [
           "codex",
-          18
+          19
         ],
         [
           "antigravity",
-          6
+          9
         ],
         [
           "openai-messages",
@@ -2225,9 +2226,9 @@
           1
         ]
       ],
-      "median_steps": 75,
-      "total_tokens": 34333531,
-      "natural": 643,
+      "median_steps": 78,
+      "total_tokens": 44059139,
+      "natural": 773,
       "natural_passed": 19,
       "examples": {
         "passed": [
@@ -2353,23 +2354,23 @@
       }
     },
     "生产环境工程 / 可观测与运维": {
-      "total": 278,
-      "share_of_corpus": 1.48,
+      "total": 288,
+      "share_of_corpus": 1.31,
       "passed": 3,
-      "pass_rate": 1.08,
-      "excluded": 275,
+      "pass_rate": 1.04,
+      "excluded": 285,
       "share_of_passed": 0.14,
       "by_level": {
         "L1": 43,
-        "L5": 6,
-        "L2": 125,
-        "L4": 12,
-        "L3": 92
+        "L5": 7,
+        "L2": 126,
+        "L4": 16,
+        "L3": 96
       },
       "by_outcome": {
         "partly": 2,
         "worked": 2,
-        "unsure": 274
+        "unsure": 284
       },
       "by_harness": [
         [
@@ -2382,16 +2383,20 @@
         ],
         [
           "pi",
-          3
+          11
         ],
         [
           "codex",
+          2
+        ],
+        [
+          "antigravity",
           1
         ]
       ],
       "median_steps": 26,
-      "total_tokens": 4596249,
-      "natural": 278,
+      "total_tokens": 5855343,
+      "natural": 288,
       "natural_passed": 3,
       "examples": {
         "passed": [
@@ -2494,28 +2499,28 @@
       }
     },
     "生产环境工程 / 数据库与数据运维": {
-      "total": 20,
-      "share_of_corpus": 0.11,
+      "total": 27,
+      "share_of_corpus": 0.12,
       "passed": 3,
-      "pass_rate": 15.0,
-      "excluded": 17,
+      "pass_rate": 11.11,
+      "excluded": 24,
       "share_of_passed": 0.14,
       "by_level": {
-        "L4": 4,
-        "L5": 4,
+        "L4": 7,
+        "L5": 7,
         "L1": 3,
-        "L3": 7,
+        "L3": 8,
         "L2": 2
       },
       "by_outcome": {
         "worked": 6,
-        "unsure": 13,
+        "unsure": 20,
         "partly": 1
       },
       "by_harness": [
         [
           "pi",
-          7
+          14
         ],
         [
           "claude-code",
@@ -2538,9 +2543,9 @@
           1
         ]
       ],
-      "median_steps": 97,
-      "total_tokens": 3605372,
-      "natural": 19,
+      "median_steps": 116,
+      "total_tokens": 4377842,
+      "natural": 26,
       "natural_passed": 3,
       "examples": {
         "passed": [
@@ -2642,28 +2647,28 @@
       }
     },
     "生产环境工程 / 性能与容量工程": {
-      "total": 90,
-      "share_of_corpus": 0.48,
+      "total": 101,
+      "share_of_corpus": 0.46,
       "passed": 12,
-      "pass_rate": 13.33,
-      "excluded": 78,
-      "share_of_passed": 0.55,
+      "pass_rate": 11.88,
+      "excluded": 89,
+      "share_of_passed": 0.54,
       "by_level": {
         "L5": 11,
-        "L3": 30,
-        "L1": 2,
-        "L2": 12,
-        "L4": 35
+        "L3": 35,
+        "L1": 3,
+        "L2": 14,
+        "L4": 38
       },
       "by_outcome": {
         "worked": 14,
         "partly": 2,
-        "unsure": 74
+        "unsure": 85
       },
       "by_harness": [
         [
           "pi",
-          33
+          42
         ],
         [
           "gek",
@@ -2675,7 +2680,7 @@
         ],
         [
           "codex",
-          7
+          9
         ],
         [
           "copilot-cli",
@@ -2690,9 +2695,9 @@
           1
         ]
       ],
-      "median_steps": 109,
-      "total_tokens": 7098468,
-      "natural": 58,
+      "median_steps": 96,
+      "total_tokens": 7781716,
+      "natural": 69,
       "natural_passed": 12,
       "examples": {
         "passed": [
@@ -2818,31 +2823,31 @@
   "existing_topics_in_passed": [
     [
       "其他/未分类",
-      455
+      472
     ],
     [
       "Git 与协作",
-      349
+      353
     ],
     [
       "测试与质量",
-      273
+      274
     ],
     [
       "模型与 AI 工程",
-      199
+      203
     ],
     [
       "调试与排错",
-      169
+      174
     ],
     [
       "构建与部署",
-      155
+      157
     ],
     [
       "前端与界面",
-      153
+      155
     ],
     [
       "脚本与自动化",
@@ -2858,15 +2863,15 @@
     ],
     [
       "数据库与数据",
-      46
+      48
     ],
     [
       "重构与优化",
-      39
+      40
     ],
     [
       "配置与环境",
-      27
+      29
     ],
     [
       "数据处理与爬虫",

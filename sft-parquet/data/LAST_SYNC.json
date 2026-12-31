@@ -1,28 +1,28 @@
 {
-  "synced_at": "2026-12-30T16:40:32+08:00",
-  "index_rows": 20665,
-  "index_sha256": "cde752a8dd07b41289c983ae84b914229b431594f3f39e3a0e38a94ebae0faed",
-  "local_traces": 18922,
-  "funnel_passed": 2178,
-  "sft_rows": 2178,
+  "synced_at": "2026-12-31T10:10:51+08:00",
+  "index_rows": 23895,
+  "index_sha256": "65eee5673ead9472a88ea15940e0b923121b0fb44f9666312a4aa0bba9f155fc",
+  "local_traces": 22055,
+  "funnel_passed": 2218,
+  "sft_rows": 2218,
   "parquet_counts": {
-    "input": 2178,
-    "kept": 1509,
-    "train": 1433,
-    "validation": 76,
+    "input": 2218,
+    "kept": 1519,
+    "train": 1442,
+    "validation": 77,
     "filtered": {
-      "over_max_seq_len": 669
+      "over_max_seq_len": 699
     }
   },
   "parquet_tokens": {
     "mode": "chars/4",
     "max_seq_len": 32768,
-    "p50": 19357,
-    "p90": 67172,
-    "p99": 122190,
+    "p50": 19667,
+    "p90": 67189,
+    "p99": 121354,
     "max": 693041,
-    "kept_total": 18922981,
-    "train_total": 18025933,
-    "validation_total": 897048
+    "kept_total": 19097916,
+    "train_total": 18129872,
+    "validation_total": 968044
   }
 }

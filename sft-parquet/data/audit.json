@@ -1,31 +1,31 @@
 {
   "clean_repairs": {
-    "dropped_empty_message": 1549,
-    "dropped_orphan_tool": 10,
-    "dropped_unanswered_call": 85,
-    "filled_empty_tool_result": 13460,
-    "merged_system": 388,
-    "normalized_arguments": 92238,
-    "repaired_tool_call_id": 102911,
-    "truncated_tool_content": 1290,
-    "wrapped_raw_arguments": 10748
+    "dropped_empty_message": 1677,
+    "dropped_orphan_tool": 14,
+    "dropped_unanswered_call": 110,
+    "filled_empty_tool_result": 13617,
+    "merged_system": 408,
+    "normalized_arguments": 92856,
+    "repaired_tool_call_id": 104648,
+    "truncated_tool_content": 1329,
+    "wrapped_raw_arguments": 11888
   },
   "reject_reasons": {
-    "over_max_seq_len": 669
+    "over_max_seq_len": 699
   },
   "level_dist": {
-    "L3": 530,
-    "L2": 812,
+    "L3": 534,
+    "L2": 818,
     "L4": 160,
     "L5": 7
   },
   "outcome_dist": {
-    "partly": 307,
-    "worked": 1182,
+    "partly": 312,
+    "worked": 1187,
     "failed": 20
   },
   "harness_dist": {
-    "codex": 317,
+    "codex": 323,
     "claude-code": 490,
     "opencode": 476,
     "copilot-cli": 36,
@@ -33,7 +33,7 @@
     "muse": 3,
     "cursor": 17,
     "cursor-cli": 12,
-    "antigravity": 64,
+    "antigravity": 68,
     "dsh": 14,
     "oppi": 4,
     "omp": 9,
