@@ -63,15 +63,15 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <header>
   <h1>commontraces 数据质量分析漏斗</h1>
   <div class="sub">源数据：<a href="https://commontraces.org/download-data">commontraces.org</a>（CC0-1.0） ·
-    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2026-12-31 02:10 UTC · 页面生成：2026-12-31 02:38 UTC</div>
+    口径单一来源：<code>pipeline/quality_rules.py</code> · 最近更新：2027-01-01 01:46 UTC · 页面生成：2027-01-01 01:47 UTC</div>
 </header>
 
-<div class="statusbar"><span class='sitem'><em>最近同步</em><b>2026-12-31T10:38:06+08:00</b></span><span class='sitem'><em>上游索引</em><b>23,895</b></span><span class='sitem'><em>本地 traces</em><b>22,055</b></span><span class='sitem'><em>HF 原始镜像</em><b>215 文件</b></span><span class='sitem'><em>SFT Parquet</em><b>1,442 / 77 行</b></span></div>
+<div class="statusbar"><span class='sitem'><em>最近同步</em><b>2027-01-01T09:47:03+08:00</b></span><span class='sitem'><em>上游索引</em><b>24,581</b></span><span class='sitem'><em>本地 traces</em><b>22,372</b></span><span class='sitem'><em>HF 原始镜像</em><b>215 文件</b></span><span class='sitem'><em>SFT Parquet</em><b>1,442 / 77 行</b></span></div>
 
 <div class="kpis">
-  <div class="kpi"><div class="k">原始轨迹</div><div class="v">22,055</div><div class="d">索引全量本地轨迹</div></div>
-  <div class="kpi"><div class="k">漏斗通过</div><div class="v" style="color:var(--g)">2,218</div><div class="d">通过率 9.28%</div></div>
-  <div class="kpi"><div class="k">最大单一损耗</div><div class="v" style="color:var(--r)">−13,883</div><div class="d">去无明确结论 · 占原始 63.0%</div></div>
+  <div class="kpi"><div class="k">原始轨迹</div><div class="v">22,372</div><div class="d">索引全量本地轨迹</div></div>
+  <div class="kpi"><div class="k">漏斗通过</div><div class="v" style="color:var(--g)">2,218</div><div class="d">通过率 9.02%</div></div>
+  <div class="kpi"><div class="k">最大单一损耗</div><div class="v" style="color:var(--r)">−14,199</div><div class="d">去无明确结论 · 占原始 63.5%</div></div>
   <div class="kpi"><div class="k">保留估算 token</div><div class="v">44,470,583</div><div class="d">chars/4 口径</div></div>
 </div>
 
@@ -83,71 +83,71 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
           <div class="ftrack"><div class="fbar" style="width:100.00%"></div></div>
           <div class="fmeta">
             <span class="fname">原始集</span>
-            <span class="fnum">22,055 <small>(100.0%)</small></span>
+            <span class="fnum">22,372 <small>(100.0%)</small></span>
             <span class="fdrop">—</span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:97.21%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:97.25%"></div></div>
           <div class="fmeta">
             <span class="fname">去节选片段</span>
-            <span class="fnum">21,439 <small>(97.2%)</small></span>
+            <span class="fnum">21,756 <small>(97.2%)</small></span>
             <span class="fdrop">−616 <span class='muted'>(2.8% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:86.19%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:86.38%"></div></div>
           <div class="fmeta">
             <span class="fname">去批量模板</span>
-            <span class="fnum">19,009 <small>(86.2%)</small></span>
-            <span class="fdrop">−2,430 <span class='muted'>(11.3% 当级)</span></span>
+            <span class="fnum">19,326 <small>(86.4%)</small></span>
+            <span class="fdrop">−2,430 <span class='muted'>(11.2% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:79.03%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:79.33%"></div></div>
           <div class="fmeta">
             <span class="fname">去合成/未知模型</span>
-            <span class="fnum">17,431 <small>(79.0%)</small></span>
-            <span class="fdrop">−1,578 <span class='muted'>(8.3% 当级)</span></span>
+            <span class="fnum">17,748 <small>(79.3%)</small></span>
+            <span class="fdrop">−1,578 <span class='muted'>(8.2% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:16.09%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:15.86%"></div></div>
           <div class="fmeta">
             <span class="fname">去无明确结论</span>
-            <span class="fnum">3,548 <small>(16.1%)</small></span>
-            <span class="fdrop">−13,883 <span class='muted'>(79.7% 当级)</span></span>
+            <span class="fnum">3,549 <small>(15.9%)</small></span>
+            <span class="fdrop">−14,199 <span class='muted'>(80.0% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:14.24%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:14.04%"></div></div>
           <div class="fmeta">
             <span class="fname">去零工具调用</span>
-            <span class="fnum">3,140 <small>(14.2%)</small></span>
+            <span class="fnum">3,141 <small>(14.0%)</small></span>
             <span class="fdrop">−408 <span class='muted'>(11.5% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:11.08%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:10.92%"></div></div>
           <div class="fmeta">
             <span class="fname">限长</span>
-            <span class="fnum">2,444 <small>(11.1%)</small></span>
-            <span class="fdrop">−696 <span class='muted'>(22.2% 当级)</span></span>
+            <span class="fnum">2,444 <small>(10.9%)</small></span>
+            <span class="fdrop">−697 <span class='muted'>(22.2% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:10.06%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:9.91%"></div></div>
           <div class="fmeta">
             <span class="fname">去 L1 超短残片</span>
-            <span class="fnum">2,218 <small>(10.1%)</small></span>
+            <span class="fnum">2,218 <small>(9.9%)</small></span>
             <span class="fdrop">−226 <span class='muted'>(9.2% 当级)</span></span>
           </div>
         </div>
         <div class="frow">
-          <div class="ftrack"><div class="fbar" style="width:10.06%"></div></div>
+          <div class="ftrack"><div class="fbar" style="width:9.91%"></div></div>
           <div class="fmeta">
             <span class="fname">正文可解析</span>
-            <span class="fnum">2,218 <small>(10.1%)</small></span>
+            <span class="fnum">2,218 <small>(9.9%)</small></span>
             <span class="fdrop">—</span>
           </div>
         </div>
@@ -157,7 +157,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 <div class="panel" style="overflow-x:auto">
 <table>
 <thead><tr><th class="num">#</th><th>规则</th><th>类别</th><th>默认</th><th>参数</th><th class="num">本级剔除</th><th class="num">累计保留</th><th class="num">总保留率</th></tr></thead>
-<tbody><tr><td class='num'>1</td><td><b>去节选片段</b> <code>excerpt</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−616</td><td class='num'>21,439</td><td class='num'>97.2%</td></tr><tr><td class='num'>2</td><td><b>去批量模板</b> <code>batch</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−2,430</td><td class='num'>19,009</td><td class='num'>86.2%</td></tr><tr><td class='num'>3</td><td><b>去合成/未知模型</b> <code>synthetic</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−1,578</td><td class='num'>17,431</td><td class='num'>79.0%</td></tr><tr><td class='num'>4</td><td><b>去无明确结论</b> <code>unsure</code></td><td>标注</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−13,883</td><td class='num'>3,548</td><td class='num'>16.1%</td></tr><tr><td class='num'>5</td><td><b>去失败样本</b> <code>failed</code></td><td>标注</td><td><span class='pill off'>默认关</span></td><td>—</td><td class='num drop'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='num'>6</td><td><b>去零工具调用</b> <code>zero_tc</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−408</td><td class='num'>3,140</td><td class='num'>14.2%</td></tr><tr><td class='num'>7</td><td><b>限长</b> <code>too_long</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>≤ 64,000 tok</td><td class='num drop'>−696</td><td class='num'>2,444</td><td class='num'>11.1%</td></tr><tr><td class='num'>8</td><td><b>去 L1 超短残片</b> <code>short</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>steps ≤ 10</td><td class='num drop'>−226</td><td class='num'>2,218</td><td class='num'>10.1%</td></tr></tbody>
+<tbody><tr><td class='num'>1</td><td><b>去节选片段</b> <code>excerpt</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−616</td><td class='num'>21,756</td><td class='num'>97.2%</td></tr><tr><td class='num'>2</td><td><b>去批量模板</b> <code>batch</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−2,430</td><td class='num'>19,326</td><td class='num'>86.4%</td></tr><tr><td class='num'>3</td><td><b>去合成/未知模型</b> <code>synthetic</code></td><td>噪声</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−1,578</td><td class='num'>17,748</td><td class='num'>79.3%</td></tr><tr><td class='num'>4</td><td><b>去无明确结论</b> <code>unsure</code></td><td>标注</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−14,199</td><td class='num'>3,549</td><td class='num'>15.9%</td></tr><tr><td class='num'>5</td><td><b>去失败样本</b> <code>failed</code></td><td>标注</td><td><span class='pill off'>默认关</span></td><td>—</td><td class='num drop'>—</td><td class='num'>—</td><td class='num'>—</td></tr><tr><td class='num'>6</td><td><b>去零工具调用</b> <code>zero_tc</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>—</td><td class='num drop'>−408</td><td class='num'>3,141</td><td class='num'>14.0%</td></tr><tr><td class='num'>7</td><td><b>限长</b> <code>too_long</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>≤ 64,000 tok</td><td class='num drop'>−697</td><td class='num'>2,444</td><td class='num'>10.9%</td></tr><tr><td class='num'>8</td><td><b>去 L1 超短残片</b> <code>short</code></td><td>结构</td><td><span class='pill on'>默认开</span></td><td>steps ≤ 10</td><td class='num drop'>−226</td><td class='num'>2,218</td><td class='num'>9.9%</td></tr></tbody>
 </table>
 </div>
 
@@ -168,32 +168,32 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
         <div class="wrow">
           <div class="wlab">去无明确结论</div>
           <div class="wtrack"><div class="wbar" style="width:100.00%"></div></div>
-          <div class="wnum">−13,883 <small>(63.0%)</small></div>
+          <div class="wnum">−14,199 <small>(63.5%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">去批量模板</div>
-          <div class="wtrack"><div class="wbar" style="width:17.50%"></div></div>
-          <div class="wnum">−2,430 <small>(11.0%)</small></div>
+          <div class="wtrack"><div class="wbar" style="width:17.11%"></div></div>
+          <div class="wnum">−2,430 <small>(10.9%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">去合成/未知模型</div>
-          <div class="wtrack"><div class="wbar" style="width:11.37%"></div></div>
-          <div class="wnum">−1,578 <small>(7.2%)</small></div>
+          <div class="wtrack"><div class="wbar" style="width:11.11%"></div></div>
+          <div class="wnum">−1,578 <small>(7.0%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">限长</div>
-          <div class="wtrack"><div class="wbar" style="width:5.01%"></div></div>
-          <div class="wnum">−696 <small>(3.2%)</small></div>
+          <div class="wtrack"><div class="wbar" style="width:4.91%"></div></div>
+          <div class="wnum">−697 <small>(3.1%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">去节选片段</div>
-          <div class="wtrack"><div class="wbar" style="width:4.44%"></div></div>
+          <div class="wtrack"><div class="wbar" style="width:4.34%"></div></div>
           <div class="wnum">−616 <small>(2.8%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">去零工具调用</div>
-          <div class="wtrack"><div class="wbar" style="width:2.94%"></div></div>
-          <div class="wnum">−408 <small>(1.9%)</small></div>
+          <div class="wtrack"><div class="wbar" style="width:2.87%"></div></div>
+          <div class="wnum">−408 <small>(1.8%)</small></div>
         </div>
         <div class="wrow">
           <div class="wlab">去 L1 超短残片</div>
@@ -212,7 +212,7 @@ footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:v
 
 <h2>4. 学科科研 · 前沿工程专题挖掘</h2>
 <div class="sub" style="margin-bottom:10px">基于标题、notes 与首条用户消息的高置信短语扫描；学科/前沿工程在通用漏斗中通过率偏低，其中 <code>gek swarm pijl-silicon</code> 1,721 条为真实芯片 EDA 协作但被批量规则剔除，详见专题仪表盘。</div>
-<div class='panel' style='overflow-x:auto'><table><thead><tr><th>专题组</th><th class='num'>高置信命中</th><th class='num'>占语料</th><th class='num'>漏斗通过</th><th class='num'>通过率</th><th>细分方向</th></tr></thead><tbody><tr><td><b>科研与学科</b></td><td class='num'>1,569</td><td class='num'>7.1%</td><td class='num'>51</td><td class='num'>3.2%</td><td>数学与统计 · 物理与天文 · 化学与材料 · 生物与医学 · 地球与气候</td></tr><tr><td><b>前沿工程</b></td><td class='num'>2,266</td><td class='num'>10.3%</td><td class='num'>49</td><td class='num'>2.2%</td><td>半导体与芯片 EDA · 机器人与自动控制 · 嵌入式与硬件固件 · CAD 与机械制造 · 航空航天与能源</td></tr><tr><td><b>生产环境工程</b></td><td class='num'>1,169</td><td class='num'>5.3%</td><td class='num'>37</td><td class='num'>3.2%</td><td>部署与基础设施 · 可观测与运维 · 数据库与数据运维 · 性能与容量工程</td></tr></tbody></table></div>
+<div class='panel' style='overflow-x:auto'><table><thead><tr><th>专题组</th><th class='num'>高置信命中</th><th class='num'>占语料</th><th class='num'>漏斗通过</th><th class='num'>通过率</th><th>细分方向</th></tr></thead><tbody><tr><td><b>科研与学科</b></td><td class='num'>1,600</td><td class='num'>7.2%</td><td class='num'>51</td><td class='num'>3.2%</td><td>数学与统计 · 物理与天文 · 化学与材料 · 生物与医学 · 地球与气候</td></tr><tr><td><b>前沿工程</b></td><td class='num'>2,267</td><td class='num'>10.1%</td><td class='num'>49</td><td class='num'>2.2%</td><td>半导体与芯片 EDA · 机器人与自动控制 · 嵌入式与硬件固件 · CAD 与机械制造 · 航空航天与能源</td></tr><tr><td><b>生产环境工程</b></td><td class='num'>1,181</td><td class='num'>5.3%</td><td class='num'>37</td><td class='num'>3.1%</td><td>部署与基础设施 · 可观测与运维 · 数据库与数据运维 · 性能与容量工程</td></tr></tbody></table></div>
 
 <h2>5. 交互式可视化仪表盘</h2>
 <div class="cards">

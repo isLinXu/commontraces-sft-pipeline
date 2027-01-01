@@ -1,5 +1,5 @@
 {
-  "generated": 1798683049,
+  "generated": 1798768022,
   "input": "../commontraces/normalized/sft.jsonl",
   "input_sha256": "ba7a549e353248f1e7c8350f56a0c52d20e8f866e1de1e775cdce00dc1fadd3a",
   "config": {
@@ -82,5 +82,5 @@
       "sha256": "5b5fcd55538e5968d4cec384f447487c0c06ad00b175c665976e1fe44544e3dd"
     }
   },
-  "elapsed_sec": 3.85
+  "elapsed_sec": 5.24
 }

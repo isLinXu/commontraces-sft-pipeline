@@ -1,8 +1,8 @@
 {
-  "synced_at": "2026-12-31T10:38:06+08:00",
-  "index_rows": 23895,
-  "index_sha256": "65eee5673ead9472a88ea15940e0b923121b0fb44f9666312a4aa0bba9f155fc",
-  "local_traces": 22055,
+  "synced_at": "2027-01-01T09:47:03+08:00",
+  "index_rows": 24581,
+  "index_sha256": "9d6a326871de16296677a523d3955a06e657c042fa449f1d6fa3cf41505cb0e9",
+  "local_traces": 22372,
   "funnel_passed": 2218,
   "sft_rows": 2218,
   "parquet_counts": {
