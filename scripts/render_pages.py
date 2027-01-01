@@ -376,7 +376,8 @@ def render_quality_funnel_md(data, parquet_dir):
     rows = []
     for s in stages:
         drop = "—" if s["step"] == 0 else (
-            f"**−{fmt(s['drop'])}**" if s["key"] == top.get("key") else f"−{fmt(s['drop'])}")
+            "0" if s["drop"] == 0 else
+            (f"**−{fmt(s['drop'])}**" if s["key"] == top.get("key") else f"−{fmt(s['drop'])}"))
         rate = "—" if s["step"] == 0 else f"{s['drop_rate_of_prev']:.1f}%"
         rows.append(
             f"| {s['label']} | {drop} | {fmt(s['kept'])} | {s['pass_rate_of_raw']:.1f}% | {rate} | {fmt(s['tok'])} |"
