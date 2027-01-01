@@ -130,13 +130,10 @@ def main():
     if args.dry_run:
         return 0
 
-    if not pending and not (args.prune and stale):
-        print("RESULT " + json.dumps(dict(plan, status="up-to-date"), ensure_ascii=False), flush=True)
-        return 0
-
     # 先上传缺失/变更文件，再处理下架文件
     uploaded = 0
     uploaded_bytes = 0
+    pruned = 0
     errors = []
     t0 = time.time()
     for i in range(0, len(pending), args.batch_size):
@@ -171,7 +168,6 @@ def main():
         if not ok:
             break
 
-    pruned = 0
     if args.prune and stale and not errors:
         for i in range(0, len(stale), args.batch_size):
             batch = stale[i:i + args.batch_size]
@@ -189,31 +185,57 @@ def main():
                                "error": f"{type(e).__name__}: {str(e)[:200]}"})
                 break
 
-    # 同步状态文件（仅当上传无致命错误）
+    out_path = os.path.join(ROOT, "sft-parquet", "data", "RAW_MIRROR.json")
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
     status = dict(plan, status="ok" if not errors else "partial",
                   uploaded_files=uploaded, uploaded_bytes=uploaded_bytes,
                   pruned_files=pruned, errors=errors,
                   elapsed_sec=round(time.time() - t0, 1),
                   checked_at=dt.datetime.now().astimezone().isoformat(timespec="seconds"),
                   url=f"https://huggingface.co/datasets/{args.repo}")
+
+    # 同步状态文件并记录上传后远端实际文件数（供门户状态条准确展示）
     if not errors:
         try:
-            sync_json = os.path.join(ROOT, "sft-parquet", "data", "LAST_SYNC.json")
-            ops = []
-            if os.path.isfile(sync_json):
-                ops.append(CommitOperationAdd(path_in_repo="LAST_SYNC.json", path_or_fileobj=sync_json))
-            card = os.path.join(ROOT, "hf-dataset-raw", "README.md")
-            if os.path.isfile(card):
-                ops.append(CommitOperationAdd(path_in_repo="README.md", path_or_fileobj=card))
-            if ops:
+            after = remote_index(api, args.repo) if (uploaded or pruned) else remote
+            state_files = [
+                ("LAST_SYNC.json", os.path.join(ROOT, "sft-parquet", "data", "LAST_SYNC.json")),
+                ("RAW_MIRROR.json", out_path),
+                ("README.md", os.path.join(ROOT, "hf-dataset-raw", "README.md")),
+            ]
+            ops = [CommitOperationAdd(path_in_repo=name, path_or_fileobj=p)
+                   for name, p in state_files if os.path.isfile(p)]
+            after_names = set(after) | {op.path_in_repo for op in ops}
+            status["remote_files_after"] = len(after_names)
+            status["remote_traces_after"] = sum(1 for k in after_names if k.startswith("traces/"))
+
+            def local_bytes(p):
+                with open(p, "rb") as f:
+                    return f.read()
+
+            def remote_bytes(name):
+                try:
+                    p = api.hf_hub_download(repo_id=args.repo, filename=name,
+                                            repo_type="dataset", force_download=True)
+                    return local_bytes(p)
+                except Exception:
+                    return None
+
+            need_commit = bool(uploaded or pruned) or any(
+                os.path.isfile(p) and remote_bytes(name) != local_bytes(p)
+                for name, p in state_files)
+            with open(out_path, "w", encoding="utf-8") as f:
+                json.dump(status, f, ensure_ascii=False, indent=2)
+                f.write("\n")
+            if ops and need_commit:
                 api.create_commit(repo_id=args.repo, repo_type="dataset", operations=ops,
                                   commit_message="docs: sync mirror status and dataset card")
         except Exception as e:
             status["errors"].append({"status_file": str(e)[:200]})
             status["status"] = "partial"
 
-    out_path = os.path.join(ROOT, "sft-parquet", "data", "RAW_MIRROR.json")
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    status.setdefault("remote_files_after",
+                      plan["remote_files"] + uploaded - pruned)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(status, f, ensure_ascii=False, indent=2)
         f.write("\n")

@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from huggingface_hub import HfApi
+from huggingface_hub import CommitOperationAdd, HfApi
 
 DEFAULT_REPO = "gatilin/commontraces-sft-parquet"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -103,22 +103,30 @@ def main():
     local_hash = sha256_file(local_manifest)
     remote_manifest = remote_file(api, args.repo, "data/manifest.json")
     remote_hash = sha256_bytes(remote_manifest) if remote_manifest else None
-    local_last = os.path.join(args.data_dir, "LAST_SYNC.json")
-    last_hash = sha256_file(local_last) if os.path.isfile(local_last) else None
-    remote_last = remote_file(api, args.repo, "data/LAST_SYNC.json")
-    remote_last_hash = sha256_bytes(remote_last) if remote_last else None
-
     if remote_hash == local_hash:
         files = api.list_repo_files(repo_id=args.repo, repo_type="dataset")
         if "data/train.parquet" in files and "data/validation.parquet" in files:
-            if last_hash and last_hash != remote_last_hash:
-                api.upload_file(repo_id=args.repo, repo_type="dataset",
-                                path_or_fileobj=local_last, path_in_repo="data/LAST_SYNC.json",
-                                commit_message="chore: sync upstream status")
+            # 数据集主体未变时仍需同步状态小文件，避免 RAW_MIRROR.json 等停留在旧快照
+            status_files = ["LAST_SYNC.json", "RAW_MIRROR.json", "audit.json"]
+            ops = []
+            for name in status_files:
+                local_p = os.path.join(args.data_dir, name)
+                if not os.path.isfile(local_p):
+                    continue
+                with open(local_p, "rb") as f:
+                    local_b = f.read()
+                remote_b = remote_file(api, args.repo, "data/" + name)
+                if remote_b != local_b:
+                    ops.append(CommitOperationAdd(path_in_repo="data/" + name,
+                                                  path_or_fileobj=local_b))
+            if ops:
+                api.create_commit(repo_id=args.repo, repo_type="dataset", operations=ops,
+                                  commit_message="chore: sync upstream status files")
                 out = {"status": "sync-status-updated", "manifest_sha256": local_hash,
+                       "files": [op.path_in_repo for op in ops],
                        "repo": args.repo, "url": f"https://huggingface.co/datasets/{args.repo}"}
                 print(json.dumps(out, ensure_ascii=False))
-                summary(f"**Hugging Face 数据集主体未变**，仅更新 `data/LAST_SYNC.json`（manifest `{local_hash[:12]}`）")
+                summary(f"**Hugging Face 数据集主体未变**，仅更新 `{', '.join(op.path_in_repo for op in ops)}`（manifest `{local_hash[:12]}`）")
                 return 0
             out = {"status": "up-to-date", "manifest_sha256": local_hash,
                    "repo": args.repo, "url": f"https://huggingface.co/datasets/{args.repo}"}

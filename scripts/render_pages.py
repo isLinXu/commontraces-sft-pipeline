@@ -156,13 +156,18 @@ def render_html(data, built_at, sync=None, mirror=None, domain=None):
     oc_txt = " / ".join(f"{k} {fmt(v)}" for k, v in sorted(oc.items()))
     top = data["top_drop"] or {"label": "—", "drop": 0, "drop_rate_of_raw": 0}
 
-    # 同步状态条
+    # 同步状态条：镜像文件数取上传后远端实际数量，避免只用上传前快照少算当日新增
     pq = sync.get("parquet_counts") or {}
+    mirror_files = mirror.get("remote_files_after")
+    if mirror_files is None:
+        mirror_files = ((mirror.get("remote_files") or 0)
+                        + (mirror.get("uploaded_files") or 0)
+                        - (mirror.get("pruned_files") or 0))
     status_items = [
         ("最近同步", e(sync.get("synced_at") or "未知")),
         ("上游索引", fmt(sync["index_rows"]) if sync.get("index_rows") else "—"),
         ("本地 traces", fmt(sync["local_traces"]) if sync.get("local_traces") else "—"),
-        ("HF 原始镜像", f"{fmt(mirror['remote_files'])} 文件" if mirror.get("remote_files") else "—"),
+        ("HF 原始镜像", f"{fmt(mirror_files)} 文件" if mirror_files else "—"),
         ("SFT Parquet", f"{fmt(pq.get('train', 0))} / {fmt(pq.get('validation', 0))} 行" if pq else "—"),
     ]
     status_html = "".join(
@@ -339,6 +344,67 @@ footer{{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:
 """
 
 
+def render_quality_funnel_md(data, parquet_dir):
+    """按漏斗与 Parquet 实时统计刷新 QUALITY_FUNNEL.md 第 3–4 节，消除静态快照过时。"""
+    doc_path = os.path.join(ROOT, "QUALITY_FUNNEL.md")
+    if not os.path.isfile(doc_path):
+        return False
+    with open(doc_path, encoding="utf-8") as f:
+        doc = f.read()
+    begin, end = "<!-- AUTO_STATS_BEGIN -->", "<!-- AUTO_STATS_END -->"
+    if begin not in doc or end not in doc:
+        return False
+    stages = data["stages"]
+    raw, last = stages[0], stages[-1]
+    top = data["top_drop"] or {"label": "—", "key": "—", "drop": 0, "drop_rate_of_raw": 0.0}
+    noise_keys = {"excerpt", "batch", "synthetic"}
+    noise_rows = [s for s in stages if s["key"] in noise_keys]
+    noise_drop = sum(s["drop"] for s in noise_rows)
+    noise_names = " + ".join(f"{s['label']} {fmt(s['drop'])}" for s in noise_rows)
+    noise_ratio = noise_drop / raw["kept"] * 100 if raw["kept"] else 0.0
+    p_manifest, p_audit = {}, {}
+    mp, ap = os.path.join(parquet_dir, "manifest.json"), os.path.join(parquet_dir, "audit.json")
+    if os.path.isfile(mp):
+        p_manifest = json.load(open(mp, encoding="utf-8"))
+    if os.path.isfile(ap):
+        p_audit = json.load(open(ap, encoding="utf-8"))
+    cnt = p_manifest.get("counts", {})
+    hdist = p_audit.get("harness_dist", {})
+    top_h = " / ".join(f"{k} {fmt(v)}" for k, v in sorted(hdist.items(), key=lambda x: -x[1])[:3])
+    lv = " / ".join(f"{k} {fmt(v)}" for k, v in sorted(data["by_level"].items()))
+    oc = " / ".join(f"{k} {fmt(v)}" for k, v in sorted(data["by_outcome"].items()))
+    rows = []
+    for s in stages:
+        drop = "—" if s["step"] == 0 else (
+            f"**−{fmt(s['drop'])}**" if s["key"] == top.get("key") else f"−{fmt(s['drop'])}")
+        rate = "—" if s["step"] == 0 else f"{s['drop_rate_of_prev']:.1f}%"
+        rows.append(
+            f"| {s['label']} | {drop} | {fmt(s['kept'])} | {s['pass_rate_of_raw']:.1f}% | {rate} | {fmt(s['tok'])} |"
+        )
+    block = f"""## 3. 逐级损耗（{data.get('generated_at') or '最新'} 自动更新）
+
+原始 {fmt(raw['kept'])} 条 / {fmt(raw['tok'])} 估算 token → 通过 **{fmt(last['kept'])} 条 / {fmt(last['tok'])} token（{last['pass_rate_of_raw']:.2f}%）**。
+
+| 阶段 | 本级剔除 | 累计保留 | 总保留率 | 本级剔除率 | 累计 token |
+|---|---:|---:|---:|---:|---:|
+{chr(10).join(rows)}
+
+每日最新数值以 [`docs/data/funnel.json`](docs/data/funnel.json) 与 Pages 门户为准。
+
+## 4. 关键发现
+
+- **最大损耗环节是 `{top.get('key') or '—'}`（{top.get('label') or '—'}）**：单级剔除 {fmt(top['drop'])} 条，占原始集 {top['drop_rate_of_raw']:.2f}%。源数据 `outcome` 标注并不等于"轨迹质量差"——大量含真实报错与恢复过程的轨迹被标成 `unsure`，筛选时必须结合错误信号与恢复能力判断，不能只看 `outcome`。
+- **噪声集中污染**：节选片段、批量模板、合成/未知模型三类合计剔除 {fmt(noise_drop)} 条（{noise_names}），占原始集 {noise_ratio:.2f}%。
+- **通过后分布**：{lv}；{oc}；Parquet 侧主要框架为 {top_h}（来自 `audit.json`，口径为过滤后 {fmt(cnt.get('kept', 0))} 条）。
+- **下游消费**：干净子集 {fmt(last['kept'])} 条 → `normalize.py` → `sft-parquet/src/clean.py`（OpenAI `tool_calls` 规范化与 1:1 配对修复）→ 32,768 token 过滤后 {fmt(cnt.get('kept', 0))} 条（train {fmt(cnt.get('train', 0))} / validation {fmt(cnt.get('validation', 0))}；超长剔除 {fmt((cnt.get('filtered') or {}).get('over_max_seq_len', 0))}）→ [Hugging Face Parquet](https://huggingface.co/datasets/gatilin/commontraces-sft-parquet)。"""
+    i, j = doc.index(begin) + len(begin), doc.index(end)
+    new_doc = doc[:i] + "\n" + block + "\n" + doc[j:]
+    if new_doc != doc:
+        with open(doc_path, "w", encoding="utf-8") as f:
+            f.write(new_doc)
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--work", default=os.path.dirname(ROOT), help="工作区根目录（含 commontraces/）")
@@ -375,6 +441,7 @@ def main():
     built_at = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     with open(os.path.join(args.docs, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_html(data, built_at, sync, mirror, domain))
+    render_quality_funnel_md(data, os.path.join(ROOT, "sft-parquet", "data"))
     print(json.dumps({"status": "ok", "raw": data["source_total"], "passed": data["funnel_passed"],
                       "top_drop": data["top_drop"], "docs": args.docs}, ensure_ascii=False))
 
